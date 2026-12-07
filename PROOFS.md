@@ -98,10 +98,18 @@ arrive.
 `d_min = ε = 0`, the stricter test accepts a trace of START, label and COMMIT times
 iff an honest tenant whose accelerators run exactly at peak could have produced it.*
 
-**If.** Without splitting or accumulation, every step ends with its own update, so the
-step floor is `φ + φ^U`, and the backward pass of the straddling step needs the complete
-labels, so at least `φ^B + φ^U = φ^BU` of it follows `A_k`. Repeating the proof of
-Proposition 1 with these floors gives the stricter conditions.
+**If.** Without splitting or accumulation, every step ends with its own update, so each
+step takes at least `φ + φ^U`, and the window condition follows as in Proposition 1.
+For the label condition, fix `k` and let `j* = E(k−1)+1`. Batches `1..k−1` allow at most
+`E(k−1)` uses, so some step `i ≤ j*` uses a batch whose labels complete at or after `A_k`
+(pigeonhole: steps `1..j*` are `E(k−1)+1` uses). The backward pass of step `i` needs those
+labels, so at least `φ^B + φ^U = φ^BU` of step `i` follows `A_k`, and each of the
+`N − i` later steps starts after the previous update and takes at least `φ + φ^U`. Hence
+
+`e − A_k ≥ (N − i)(φ + φ^U) + φ^BU ≥ (N − E(k−1) − 1)(φ + φ^U) + φ^BU`,
+
+which, with `d_min = ε = 0`, is the stricter label condition. (Note that step `j*` itself
+may use an earlier batch with uses left; the pigeonhole step is what makes the bound hold.)
 
 **Only if.** Suppose the stricter test accepts `N`. With in-order labels, let the tenant
 use batch `b_j = ⌈j/E⌉` at step `j` (each batch `E` times in a row; the count condition

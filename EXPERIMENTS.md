@@ -96,3 +96,5 @@ Proposition 1 (full B x L tokens per step, every weight trained, synchronous ste
    11.11 (A100), 12.20 (H100); at D/T = 0.5 and 1 it equals FLOOR's k (timing adds nothing there).
 4. Full proofs in [`PROOFS.md`](PROOFS.md); the tightness bound is N_d < (1 + r) N_e + 5/3, checked on 200 000 random traces.
 5. Still 0 rejections in the 5 760 worst-case rounds (smallest slack 2.24 ms); 25 unit tests pass.
+6. Re-review fixes: PROOFS.md Proposition 2 "if" direction now uses a pigeonhole step (the straddling
+   step may use an earlier batch). Counting-only k exceeds T/D = 10 because honest tenants also wait for labels.
