@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# datasets are not redistributed (see DATA.md); keep only the README and the checksums
+datasets/*
+!datasets/README.md
+!datasets/SHA256SUMS

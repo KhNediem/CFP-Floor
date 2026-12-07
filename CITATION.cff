@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the letter below."
+title: "FLOOR: Passive Bounds on Claimed Work in Federated Distillation over O-RAN (simulation code)"
+license: MIT
+authors:
+  - family-names: Khalfallah
+    given-names: Nedim
+  - family-names: Boussada
+    given-names: Rihab
+  - family-names: Nasraoui
+    given-names: Leila
+  - family-names: Guizani
+    given-names: Mohsen
+preferred-citation:
+  type: article
+  title: "FLOOR: Passive Bounds on Claimed Work in Federated Distillation over O-RAN"
+  authors:
+    - family-names: Khalfallah
+      given-names: Nedim
+    - family-names: Boussada
+      given-names: Rihab
+    - family-names: Nasraoui
+      given-names: Leila
+    - family-names: Guizani
+      given-names: Mohsen
+  journal: "IEEE Networking Letters"
+  year: 2026
+  notes: "Submitted."

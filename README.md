@@ -1,0 +1,77 @@
+# FLOOR: Passive Bounds on Claimed Work in Federated Distillation over O-RAN
+
+Simulation code for the letter
+
+> N. Khalfallah, R. Boussada, L. Nasraoui, and M. Guizani, "FLOOR: Passive Bounds on Claimed Work in Federated
+> Distillation over O-RAN," submitted to *IEEE Networking Letters*, 2026.
+
+FLOOR lets an O-RAN operator bound the training work that tenants claim in federated distillation, using only
+passive network metadata: when a round starts and commits, and how many bytes of soft labels each tenant receives.
+A claim is rejected if the tenant's declared accelerators could not have performed it in the observed time.
+
+This repository contains the event-level simulator, the test, the theory used in the letter, every result file and
+the script that draws Fig. 3. **The simulator models timing only** (computation, label traffic, commits); no model
+is trained. See [`ASSUMPTIONS.md`](ASSUMPTIONS.md) for every modelling choice and where its value comes from.
+
+## Layout
+
+```
+kdsim/
+  config.py              chips, student, teacher, protocol and experiment parameters
+  physics.py             floors: phi (compute), phi_U (update), teacher reply floor, label size
+  events.py              honest and hollow tenants, teacher, network, watcher observations
+  referee_v2.py          the test of the letter (eqs. 3-4), its exact variant (Prop. 2), the teacher check
+  theory_v2.py           closed-form advantages (Sec. III-D)
+  experiments_v2.py      all experiments; run_v2.py is the entry point
+  data.py, noise.py, sim.py   loaders for the measured datasets and delay paths
+  plot_fig_v2_regimes.py redraws Fig. 3 from results/v2_e3_regimes.csv
+  tests/test_v2.py       25 unit tests (no dataset needed)
+  results/               the CSV files behind every number of the letter
+  figures/               Fig. 3
+datasets/                measured inputs (not redistributed; see DATA.md)
+```
+
+## Quick start
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cd kdsim
+python -m pytest -q tests/test_v2.py                    # 25 tests, no data needed
+python plot_fig_v2_regimes.py                           # redraw Fig. 3 from the shipped results
+```
+
+To re-run the experiments, first get the datasets (see [`DATA.md`](DATA.md)), then:
+
+```bash
+python ../scripts/fetch_data.py                         # Lambda CSVs + checksum check of all inputs
+python run_v2.py --quick                                # under a minute, smaller sample
+python run_v2.py                                        # full run, about 5 min on a laptop CPU
+python run_v2.py --only e3 map                          # selected experiments
+```
+
+Runs are deterministic: every random stream is seeded from the experiment tag, and a full re-run reproduces the
+files in `results/` byte for byte.
+
+## Where each result of the letter comes from
+
+| Letter | Experiment | Result file |
+|---|---|---|
+| Table I: rounds, alarms, margins | `e1` | `results/v2_e1_soundness.csv` |
+| Table I: advantage k vs deadline | `e4` | `results/v2_e4_cap.csv` |
+| Worst-case soundness (5,760 rounds) | `e1w` | `results/v2_e1_worst.csv` |
+| Broken assumptions | `e1b` | `results/v2_e1b_violations.csv` |
+| Fig. 3 (advantage vs round trip and deadline) | `e3` | `results/v2_e3_regimes.csv` |
+| Teacher/student pairs where timing helps | `map` | `results/v2_regime_map.csv` |
+| H100 with a faster teacher | `e4t` | `results/v2_e4_teacher_sens.csv` |
+
+[`EXPERIMENTS.md`](EXPERIMENTS.md) describes the design of each experiment and the history of the audits.
+
+## Citation
+
+If you use this code, please cite the letter (see [`CITATION.cff`](CITATION.cff)).
+
+## License
+
+Code: MIT (see [`LICENSE`](LICENSE)). The datasets belong to their authors and keep their own licences
+(see [`DATA.md`](DATA.md)).

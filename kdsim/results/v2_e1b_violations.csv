@@ -1,0 +1,18 @@
+party,setting,violation,speedup,effective_eta,traces,false_alarm_rate
+tenant,"teacher-paced (E_max=5, realistic teacher)",none (control),1.0,0.278,500,0.0
+tenant,"teacher-paced (E_max=5, realistic teacher)",undeclared accelerators,1.798,0.5,500,0.0
+tenant,"teacher-paced (E_max=5, realistic teacher)",undeclared accelerators,3.237,0.9,500,0.0
+tenant,"teacher-paced (E_max=5, realistic teacher)",undeclared accelerators,3.488,0.97,500,0.0
+tenant,"teacher-paced (E_max=5, realistic teacher)",undeclared accelerators,3.704,1.03,500,0.0
+tenant,"teacher-paced (E_max=5, realistic teacher)",undeclared accelerators,4.315,1.2,500,1.0
+tenant,"teacher-paced (E_max=5, realistic teacher)",undeclared accelerators,7.192,2.0,500,1.0
+tenant,"teacher-paced (E_max=5, realistic teacher)",compressed labels (half the specified size),1.0,0.278,500,1.0
+tenant,"student-paced (E_max=50, fast teacher)",none (control),1.0,0.278,500,0.0
+tenant,"student-paced (E_max=50, fast teacher)",undeclared accelerators,1.798,0.5,500,0.0
+tenant,"student-paced (E_max=50, fast teacher)",undeclared accelerators,3.237,0.9,500,0.0
+tenant,"student-paced (E_max=50, fast teacher)",undeclared accelerators,3.488,0.97,500,0.0
+tenant,"student-paced (E_max=50, fast teacher)",undeclared accelerators,3.704,1.03,500,1.0
+tenant,"student-paced (E_max=50, fast teacher)",undeclared accelerators,4.315,1.2,500,1.0
+tenant,"student-paced (E_max=50, fast teacher)",undeclared accelerators,7.192,2.0,500,1.0
+teacher,"H100 teacher, 8B, BF16",none (control),,,500,0.0
+teacher,"H100 teacher, 8B, BF16",teacher caching (30% of replies),,,500,0.3014

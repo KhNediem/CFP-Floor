@@ -1,0 +1,87 @@
+# FLOOR experiments: design and audit history
+
+The simulator implements the model of the letter (Sections II-III). An earlier (v1) design is not included in this
+repository; its test survives only as the "gap test" baseline (`referee_v2.check_v1`), which the letter shows to be
+unsound. The table below records why each v1 choice was replaced.
+
+## Audit of the proposed experiments
+
+| Exp. | Risk found | Decision |
+|---|---|---|
+| E1 soundness | Circular if honest traces are generated from the test's formulas | `events.py` plays out every forward, backward and update with overlap, micro-batching, jitter and real delays; it never calls `referee_v2`. Report the minimum slack (ms), not only "0 rejections" |
+| E1 timestamps | v1 used unbounded Laplace errors, which contradicts a deterministic guarantee | Uniform errors in [-EPS, EPS] [asm: hardware timestamping] |
+| E1b violations | — | Inject each violation (undeclared accelerator, compressed labels, teacher caching) into the same engine; report false-alarm rates |
+| E2 boundary | Deterministic by construction, so trivial as a "result" | Kept as automated checks in `tests/test_v2.py` and one sentence in the paper |
+| E3 regimes | The hollow maximum is defined by the test (correct), while the honest count must be independent | Honest count from the execution engine; hollow maximum = largest claim accepted by the deadline. The pace ratio tau/phi is **swept**; realistic chip pairs are only marked (regime map) |
+| Teacher load | The Azure trace is no longer cited | M/M/1 waiting time at fixed loads [asm] |
+| Label size, link | [unk] | TOPK = 32, 6 bytes per entry, 10 Gb/s [asm]; they only affect the label transfer time |
+| Teacher batch | v1 used 32 sequences while students used 80–320 | A reply covers the tenant's batch B |
+| Statistics | v1 Monte Carlo framing | Not needed for soundness; E3 uses a few repetitions only to show the effect of delays |
+
+## Experiments
+
+- **E1** — honest variants × modes × paths × chips. Report rejections under v2 (expected 0) and the minimum slack, and rejections under the v1 test on the same traces (fresh mode). → RQ1
+- **E1b** — the three violations: false alarms appear, which documents the failure modes. → RQ1
+- **E2** — tests only: a smart hollow tenant is accepted at its earliest commit and rejected just before it; a naive hollow tenant is rejected. → RQ2
+- **E3** — hollow advantage k against tau/phi (fresh vs reuse) and against the deadline (reuse); simulation vs `theory_v2`. → RQ3, main figure
+- **E4** — the cap per chip under reuse with time-limited honest tenants; simulation vs 1/eta. A consistency check, not validation. → RQ4
+- **Regime map** — derived arithmetic only (no simulation): tau/phi for each teacher/student chip pair at the floor and at the measured kernel eta_T.
+
+Run order (not yet run): `python -m pytest -q tests/test_v2.py`, then `python run_v2.py --quick`, then `python run_v2.py`.
+
+## v2 assumptions (all in config.py)
+- [asm] Watcher timestamp error bounded, uniform in [-0.01, 0.01] ms (hardware timestamping).
+- [design] d_min = 0 (always safe).
+- [asm] Soft labels: top-32 entries per token, 6 bytes each, fixed size, no compression; 10 Gb/s teacher -> tenant link.
+- [derived] Update floor: every FP32 parameter read and written once (8 bytes/param over the aggregate bandwidth).
+- [asm] Teacher load: M/M/1 waiting time at utilisation 0, 0.5, 0.9 (no trace cited).
+- [pub, upper bound] Teacher compute: floor / kernel-level eta_T (H100 0.25), for the tenant's whole batch.
+- [pub->der] Student eta from Lambda throughput; honest step = floors / eta, split forward/backward/update.
+- [design] Reuse: M = 20 batches, E_max = 5 (E1, E3) and 5 or 50 (E4); fresh: up to 40 queries (E1).
+- [design] Honest jitter J >= 0 (exponential, 0.5 %): only ever makes honest steps longer.
+
+## Known modelling limits (state them in the paper)
+- No gradient accumulation in the engine (the test is sound for it; the exact variant excludes it).
+- Reply bytes are modelled as passing the watcher linearly between the first and the last byte.
+- The teacher's own network path is folded into its reply time.
+
+## Audit of 5 Dec 2026 and what changed
+
+Findings (results of the first full run):
+1. Float rounding made the boundary COMMIT fail the test by ~1e-11 ms, so the cheater search under-counted
+   (E3a fresh showed k < 1). Fixed in `referee_v2.earliest_commit`; regression test added.
+2. E1's "smallest margin" came from rounds claiming 0 steps; deadlines ignored teacher load (honest tenants
+   claimed ~3 of 40 steps at load 0.9). Now: margins in student steps over rounds claiming >= 1 step;
+   deadlines include the mean M/M/1 wait; every round now claims >= 1 step (55-84 % of the cap).
+3. E1 only had slow teachers, so the tight window term was never exercised. Added student-paced cells (fast
+   teacher, E_max = 50 under reuse) with eta = measured, 0.9 and 1.0 (a tenant at peak).
+4. E1b ran undeclared accelerators with a slow teacher, which hides the tenant's speed. Now a sweep of the
+   effective eta in a teacher-paced and a student-paced setting.
+5. The floor used the 16-bit peak; FP8 (H100, Ada) and FP16-accumulate (Ada) are up to 2x faster, so an honest
+   tenant choosing them could be rejected. The floor now uses the fastest dense floating-point rate (`peak`);
+   efficiencies of the honest teacher still refer to `peak16`. Assumptions stated: no 2:4 sparsity, no integer
+   training. Effect: 1/eta becomes 5.68 (RTX 4090) and 12.44 (H100); A10 and A100 unchanged.
+6. The regime map only covered BERT-base. Now 2 teachers x 4 students x 2 teacher chips x 4 student chips.
+7. E4 used one deadline (half the job), so its k was a choice, not a finding. Now a sweep of the deadline
+   relative to the simulated time of the whole job.
+8. E3/E4 report the hard limit min(E_max M, D/phi) on any accepted claim; the ratio to an honest tenant can
+   exceed 1/eta by ~1-5 % in short rounds because the honest tenant loses part of a step at the edges.
+
+Independent checks run in the audit: brute-force search over every claim N (accepted at the deadline iff the
+test passes at u = D) agrees with `hollow_max_claim` on all E3 and E4 cases checked (0 mismatches); honest step
+times equal batch / Lambda throughput; datasheet peaks and BERT parameter counts re-checked.
+
+## Audit v6 (7 Dec 2026) and what changed
+No critical finding; code changes:
+1. `e1w` (`results/v2_e1_worst.csv`): worst case for soundness, i.e. no path delay, every timestamp error pushed
+   towards rejection, no jitter, eta = measured and 1, 4 chips x 4 teacher speeds x 6 behaviours x 3 deadlines.
+   Result: 0 rejections in 5 760 rounds, smallest slack 2.24 ms.
+2. Regime map: students now count their output layer over the teacher's 128k vocabulary (a student must produce
+   it to distil from Llama-3), and the teacher speed is swept over four scenarios (`TEACHER_SCENARIOS`).
+   Fresh-label timing can help in 3 / 5 / 9 / 16 of 64 pairs (kernel efficiency / 60% BF16 / 60% FP8 / floor).
+3. `e4t` (`results/v2_e4_teacher_sens.csv`): E4 with a teacher at 60% of the BF16 peak. Only the H100 row moves:
+   k at D/T = 0.1 rises from 3.0 to 6.5 (its student no longer waits for labels); other chips within 0.03.
+4. E1, E1b, E3, E4 unchanged (re-run byte-identical). 25 unit tests pass.
+Known and stated in the letter: the simulator is timing-only (no learning); honest steps never beat their floors by
+construction, so E1 verifies the test's bookkeeping, while the physical guarantee rests on the assumptions of
+Proposition 1 (full B x L tokens per step, every weight trained, synchronous steps, floating point, no sparsity).
