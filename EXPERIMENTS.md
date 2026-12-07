@@ -85,3 +85,14 @@ No critical finding; code changes:
 Known and stated in the letter: the simulator is timing-only (no learning); honest steps never beat their floors by
 construction, so E1 verifies the test's bookkeeping, while the physical guarantee rests on the assumptions of
 Proposition 1 (full B x L tokens per step, every weight trained, synchronous steps, floating point, no sparsity).
+
+## Second review (7 Dec 2026) and what changed
+1. RTX 4090 `peak` corrected from 330.3 to 660.6 TFLOP/s (datasheet FP8 rate, the fastest dense floating-point rate).
+   All experiments re-run. RTX 4090: eta 0.088, 1/eta 11.4, phi 28.5 ms, phi_U/phi 3.07%; 0 alarms in 30 000 rounds,
+   smallest margin 7.47 steps (measured) / 0.64 (peak); E4 k at D/T = 0.1 / 0.5 / 1 = 7.43 / 2.02 / 1.00
+   (10.31 with the faster teacher). Other chips unchanged.
+2. Regime map now: fresh-label timing can help in 3 / 5 / 8 / 14 of 64 pairs (kernel / 60% BF16 / 60% FP8 / floor).
+3. Counting-only baseline (E_max = 50, cap = 1000 / honest N): k at D/T = 0.1 is 10.75 (RTX 4090), 10.40 (A10),
+   11.11 (A100), 12.20 (H100); at D/T = 0.5 and 1 it equals FLOOR's k (timing adds nothing there).
+4. Full proofs in [`PROOFS.md`](PROOFS.md); the tightness bound is N_d < (1 + r) N_e + 5/3, checked on 200 000 random traces.
+5. Still 0 rejections in the 5 760 worst-case rounds (smallest slack 2.24 ms); 25 unit tests pass.

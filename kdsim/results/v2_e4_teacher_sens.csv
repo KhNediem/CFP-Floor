@@ -1,7 +1,7 @@
 chip,teacher,teacher_reply_ms,inv_eta,deadline_factor,k_sim_mean,hollow_within_limit,reps
-RTX4090,"H100, 60% of BF16 peak",931.5,5.679,0.1,5.701,True,5
-RTX4090,"H100, 60% of BF16 peak",931.5,5.679,0.5,2.016,True,5
-RTX4090,"H100, 60% of BF16 peak",931.5,5.679,1.0,1.006,True,5
+RTX4090,"H100, 60% of BF16 peak",931.5,11.357,0.1,10.309,True,5
+RTX4090,"H100, 60% of BF16 peak",931.5,11.357,0.5,2.016,True,5
+RTX4090,"H100, 60% of BF16 peak",931.5,11.357,1.0,1.006,True,5
 A10,"H100, 60% of BF16 peak",776.2,4.728,0.1,4.776,True,5
 A10,"H100, 60% of BF16 peak",776.2,4.728,0.5,2.014,True,5
 A10,"H100, 60% of BF16 peak",776.2,4.728,1.0,1.006,True,5

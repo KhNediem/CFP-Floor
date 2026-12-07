@@ -1,65 +1,65 @@
 teacher,teacher_chip,student,student_chip,size_ratio,tau_over_phi_kernel,can_help_kernel,tau_over_phi_bf16_06,can_help_bf16_06,tau_over_phi_fp8_06,can_help_fp8_06,tau_over_phi_floor,can_help_floor
-Llama-3.1-8B,A100-SXM,BERT-base body + 128k output,RTX4090,40.9,36.982,False,24.038,False,24.038,False,14.423,False
+Llama-3.1-8B,A100-SXM,BERT-base body + 128k output,RTX4090,40.9,73.964,False,48.077,False,48.077,False,28.846,False
 Llama-3.1-8B,A100-SXM,BERT-base body + 128k output,A10,40.9,13.996,False,9.097,False,9.097,False,5.458,False
 Llama-3.1-8B,A100-SXM,BERT-base body + 128k output,A100-SXM,40.9,34.933,False,22.707,False,22.707,False,13.624,False
 Llama-3.1-8B,A100-SXM,BERT-base body + 128k output,H100-SXM,40.9,221.569,False,144.02,False,144.02,False,86.412,False
-Llama-3.1-8B,A100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,15.2,13.737,False,8.929,False,8.929,False,5.358,False
+Llama-3.1-8B,A100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,15.2,27.475,False,17.859,False,17.859,False,10.715,False
 Llama-3.1-8B,A100-SXM,0.5B (Qwen2.5-0.5B size),A10,15.2,5.199,False,3.379,False,3.379,False,2.028,False
 Llama-3.1-8B,A100-SXM,0.5B (Qwen2.5-0.5B size),A100-SXM,15.2,12.976,False,8.435,False,8.435,False,5.061,False
 Llama-3.1-8B,A100-SXM,0.5B (Qwen2.5-0.5B size),H100-SXM,15.2,82.303,False,53.497,False,53.497,False,32.098,False
-Llama-3.1-8B,A100-SXM,Llama-3.2-1B,RTX4090,6.1,5.49,False,3.569,False,3.569,False,2.141,False
+Llama-3.1-8B,A100-SXM,Llama-3.2-1B,RTX4090,6.1,10.981,False,7.138,False,7.138,False,4.283,False
 Llama-3.1-8B,A100-SXM,Llama-3.2-1B,A10,6.1,2.078,False,1.351,False,1.351,False,0.81,True
 Llama-3.1-8B,A100-SXM,Llama-3.2-1B,A100-SXM,6.1,5.186,False,3.371,False,3.371,False,2.023,False
 Llama-3.1-8B,A100-SXM,Llama-3.2-1B,H100-SXM,6.1,32.895,False,21.382,False,21.382,False,12.829,False
-Llama-3.1-8B,A100-SXM,Llama-3.2-3B,RTX4090,2.3,2.112,False,1.373,False,1.373,False,0.824,True
+Llama-3.1-8B,A100-SXM,Llama-3.2-3B,RTX4090,2.3,4.224,False,2.746,False,2.746,False,1.647,False
 Llama-3.1-8B,A100-SXM,Llama-3.2-3B,A10,2.3,0.799,True,0.52,True,0.52,True,0.312,True
 Llama-3.1-8B,A100-SXM,Llama-3.2-3B,A100-SXM,2.3,1.995,False,1.297,False,1.297,False,0.778,True
 Llama-3.1-8B,A100-SXM,Llama-3.2-3B,H100-SXM,2.3,12.654,False,8.225,False,8.225,False,4.935,False
-Llama-3.1-8B,H100-SXM,BERT-base body + 128k output,RTX4090,40.9,18.193,False,7.58,False,3.79,False,2.274,False
+Llama-3.1-8B,H100-SXM,BERT-base body + 128k output,RTX4090,40.9,36.386,False,15.161,False,7.58,False,4.548,False
 Llama-3.1-8B,H100-SXM,BERT-base body + 128k output,A10,40.9,6.885,False,2.869,False,1.434,False,0.861,True
 Llama-3.1-8B,H100-SXM,BERT-base body + 128k output,A100-SXM,40.9,17.185,False,7.16,False,3.58,False,2.148,False
 Llama-3.1-8B,H100-SXM,BERT-base body + 128k output,H100-SXM,40.9,108.997,False,45.416,False,22.707,False,13.624,False
-Llama-3.1-8B,H100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,15.2,6.758,False,2.816,False,1.408,False,0.845,True
+Llama-3.1-8B,H100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,15.2,13.516,False,5.632,False,2.816,False,1.689,False
 Llama-3.1-8B,H100-SXM,0.5B (Qwen2.5-0.5B size),A10,15.2,2.557,False,1.066,False,0.533,True,0.32,True
 Llama-3.1-8B,H100-SXM,0.5B (Qwen2.5-0.5B size),A100-SXM,15.2,6.383,False,2.66,False,1.33,False,0.798,True
 Llama-3.1-8B,H100-SXM,0.5B (Qwen2.5-0.5B size),H100-SXM,15.2,40.488,False,16.87,False,8.435,False,5.061,False
-Llama-3.1-8B,H100-SXM,Llama-3.2-1B,RTX4090,6.1,2.701,False,1.125,False,0.563,True,0.338,True
+Llama-3.1-8B,H100-SXM,Llama-3.2-1B,RTX4090,6.1,5.402,False,2.251,False,1.125,False,0.675,True
 Llama-3.1-8B,H100-SXM,Llama-3.2-1B,A10,6.1,1.022,False,0.426,True,0.213,True,0.128,True
 Llama-3.1-8B,H100-SXM,Llama-3.2-1B,A100-SXM,6.1,2.551,False,1.063,False,0.531,True,0.319,True
 Llama-3.1-8B,H100-SXM,Llama-3.2-1B,H100-SXM,6.1,16.182,False,6.743,False,3.371,False,2.023,False
-Llama-3.1-8B,H100-SXM,Llama-3.2-3B,RTX4090,2.3,1.039,False,0.433,True,0.216,True,0.13,True
+Llama-3.1-8B,H100-SXM,Llama-3.2-3B,RTX4090,2.3,2.078,False,0.866,True,0.433,True,0.26,True
 Llama-3.1-8B,H100-SXM,Llama-3.2-3B,A10,2.3,0.393,True,0.164,True,0.082,True,0.049,True
 Llama-3.1-8B,H100-SXM,Llama-3.2-3B,A100-SXM,2.3,0.981,True,0.409,True,0.204,True,0.123,True
 Llama-3.1-8B,H100-SXM,Llama-3.2-3B,H100-SXM,2.3,6.225,False,2.594,False,1.297,False,0.778,True
-Llama-3.1-70B,A100-SXM,BERT-base body + 128k output,RTX4090,378.7,342.702,False,222.756,False,222.756,False,133.654,False
+Llama-3.1-70B,A100-SXM,BERT-base body + 128k output,RTX4090,378.7,685.404,False,445.513,False,445.513,False,267.308,False
 Llama-3.1-70B,A100-SXM,BERT-base body + 128k output,A10,378.7,129.694,False,84.301,False,84.301,False,50.58,False
 Llama-3.1-70B,A100-SXM,BERT-base body + 128k output,A100-SXM,378.7,323.715,False,210.415,False,210.415,False,126.249,False
 Llama-3.1-70B,A100-SXM,BERT-base body + 128k output,H100-SXM,378.7,2053.204,False,1334.583,False,1334.583,False,800.75,False
-Llama-3.1-70B,A100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,140.7,127.299,False,82.745,False,82.745,False,49.647,False
+Llama-3.1-70B,A100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,140.7,254.599,False,165.489,False,165.489,False,99.293,False
 Llama-3.1-70B,A100-SXM,0.5B (Qwen2.5-0.5B size),A10,140.7,48.176,False,31.314,False,31.314,False,18.788,False
 Llama-3.1-70B,A100-SXM,0.5B (Qwen2.5-0.5B size),A100-SXM,140.7,120.246,False,78.16,False,78.16,False,46.896,False
 Llama-3.1-70B,A100-SXM,0.5B (Qwen2.5-0.5B size),H100-SXM,140.7,762.678,False,495.741,False,495.741,False,297.444,False
-Llama-3.1-70B,A100-SXM,Llama-3.2-1B,RTX4090,56.2,50.879,False,33.071,False,33.071,False,19.843,False
+Llama-3.1-70B,A100-SXM,Llama-3.2-1B,RTX4090,56.2,101.757,False,66.142,False,66.142,False,39.685,False
 Llama-3.1-70B,A100-SXM,Llama-3.2-1B,A10,56.2,19.255,False,12.516,False,12.516,False,7.509,False
 Llama-3.1-70B,A100-SXM,Llama-3.2-1B,A100-SXM,56.2,48.06,False,31.239,False,31.239,False,18.743,False
 Llama-3.1-70B,A100-SXM,Llama-3.2-1B,H100-SXM,56.2,304.824,False,198.136,False,198.136,False,118.882,False
-Llama-3.1-70B,A100-SXM,Llama-3.2-3B,RTX4090,21.6,19.572,False,12.722,False,12.722,False,7.633,False
+Llama-3.1-70B,A100-SXM,Llama-3.2-3B,RTX4090,21.6,39.145,False,25.444,False,25.444,False,15.266,False
 Llama-3.1-70B,A100-SXM,Llama-3.2-3B,A10,21.6,7.407,False,4.815,False,4.815,False,2.889,False
 Llama-3.1-70B,A100-SXM,Llama-3.2-3B,A100-SXM,21.6,18.488,False,12.017,False,12.017,False,7.21,False
 Llama-3.1-70B,A100-SXM,Llama-3.2-3B,H100-SXM,21.6,117.262,False,76.22,False,76.22,False,45.732,False
-Llama-3.1-70B,H100-SXM,BERT-base body + 128k output,RTX4090,378.7,168.587,False,70.245,False,35.121,False,21.072,False
+Llama-3.1-70B,H100-SXM,BERT-base body + 128k output,RTX4090,378.7,337.174,False,140.489,False,70.241,False,42.145,False
 Llama-3.1-70B,H100-SXM,BERT-base body + 128k output,A10,378.7,63.801,False,26.584,False,13.291,False,7.975,False
 Llama-3.1-70B,H100-SXM,BERT-base body + 128k output,A100-SXM,378.7,159.247,False,66.353,False,33.175,False,19.905,False
 Llama-3.1-70B,H100-SXM,BERT-base body + 128k output,H100-SXM,378.7,1010.042,False,420.851,False,210.415,False,126.249,False
-Llama-3.1-70B,H100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,140.7,62.623,False,26.093,False,13.046,False,7.827,False
+Llama-3.1-70B,H100-SXM,0.5B (Qwen2.5-0.5B size),RTX4090,140.7,125.246,False,52.186,False,26.092,False,15.655,False
 Llama-3.1-70B,H100-SXM,0.5B (Qwen2.5-0.5B size),A10,140.7,23.699,False,9.875,False,4.937,False,2.962,False
 Llama-3.1-70B,H100-SXM,0.5B (Qwen2.5-0.5B size),A100-SXM,140.7,59.153,False,24.647,False,12.323,False,7.394,False
 Llama-3.1-70B,H100-SXM,0.5B (Qwen2.5-0.5B size),H100-SXM,140.7,375.188,False,156.328,False,78.16,False,46.896,False
-Llama-3.1-70B,H100-SXM,Llama-3.2-1B,RTX4090,56.2,25.029,False,10.429,False,5.214,False,3.128,False
+Llama-3.1-70B,H100-SXM,Llama-3.2-1B,RTX4090,56.2,50.058,False,20.857,False,10.428,False,6.257,False
 Llama-3.1-70B,H100-SXM,Llama-3.2-1B,A10,56.2,9.472,False,3.947,False,1.973,False,1.184,False
 Llama-3.1-70B,H100-SXM,Llama-3.2-1B,A100-SXM,56.2,23.642,False,9.851,False,4.925,False,2.955,False
 Llama-3.1-70B,H100-SXM,Llama-3.2-1B,H100-SXM,56.2,149.954,False,62.481,False,31.239,False,18.743,False
-Llama-3.1-70B,H100-SXM,Llama-3.2-3B,RTX4090,21.6,9.628,False,4.012,False,2.006,False,1.203,False
+Llama-3.1-70B,H100-SXM,Llama-3.2-3B,RTX4090,21.6,19.257,False,8.024,False,4.012,False,2.407,False
 Llama-3.1-70B,H100-SXM,Llama-3.2-3B,A10,21.6,3.644,False,1.518,False,0.759,True,0.455,True
 Llama-3.1-70B,H100-SXM,Llama-3.2-3B,A100-SXM,21.6,9.095,False,3.79,False,1.895,False,1.137,False
 Llama-3.1-70B,H100-SXM,Llama-3.2-3B,H100-SXM,21.6,57.685,False,24.036,False,12.017,False,7.21,False

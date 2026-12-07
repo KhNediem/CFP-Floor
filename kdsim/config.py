@@ -14,11 +14,11 @@ SEED = 20261205
 # bw: peak memory bandwidth.  [datasheet]  (re-check against the official datasheets before submission)
 CHIPS = {
     # peak16: dense FP16/BF16 tensor rate with FP32 accumulate (what PyTorch AMP uses; what efficiencies refer to)
-    # peak:   the FASTEST dense floating-point tensor rate the chip offers (FP8 on H100/Ada, FP16-accumulate on Ada).
+    # peak:   the FASTEST dense floating-point tensor rate the datasheet gives (FP8 on H100 and Ada; RTX 4090: 660.6 TFLOP/s).
     #         The floors use this one so that no honest precision choice can beat them (letter Prop. 1).  [datasheet]
     #         Excluded and stated as assumptions: 2:4 structured sparsity and integer (INT8/INT4) training.
     #  name           peak (floor)     peak16        bytes/s     Lambda benchmark row (training throughput)
-    "RTX4090":   dict(peak=330.3e12, peak16=165.2e12, bw=1008e9,  lambda_row="RTX 4090"),
+    "RTX4090":   dict(peak=660.6e12, peak16=165.2e12, bw=1008e9,  lambda_row="RTX 4090"),   # FP8 tensor, dense, Ada whitepaper (FP16 or FP32 accumulate)
     "A10":       dict(peak=125.0e12, peak16=125.0e12, bw=600e9,   lambda_row="LambdaCloud A10"),
     "A100-SXM":  dict(peak=312.0e12, peak16=312.0e12, bw=2039e9,  lambda_row="A100 80GB SXM4"),
     "H100-SXM":  dict(peak=1978.9e12, peak16=989.4e12, bw=3350e9, lambda_row="H100 80GB SXM5"),

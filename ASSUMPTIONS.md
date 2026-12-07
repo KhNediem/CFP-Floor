@@ -28,18 +28,21 @@ Every input of the simulator, its value, and where it comes from. Tags: **[datas
 
 | Chip | Floor rate `peak` (fastest dense floating-point) | `peak16` (FP16/BF16, FP32 accumulate) | Memory bandwidth |
 |---|---|---|---|
-| RTX 4090 | 330.3 TFLOP/s (FP8 or FP16 accumulate) | 165.2 TFLOP/s | 1008 GB/s |
-| A10 | 125 TFLOP/s | 125 TFLOP/s | 600 GB/s |
-| A100 SXM 80 GB | 312 TFLOP/s | 312 TFLOP/s | 2039 GB/s |
+| RTX 4090 | 660.6 TFLOP/s (FP8, FP16 or FP32 accumulate, Ada whitepaper) | 165.2 TFLOP/s | 1008 GB/s |
+| A10 | 125 TFLOP/s (FP16/BF16) | 125 TFLOP/s | 600 GB/s |
+| A100 SXM 80 GB | 312 TFLOP/s (FP16/BF16) | 312 TFLOP/s | 2039 GB/s |
 | H100 SXM 80 GB | 1978.9 TFLOP/s (FP8) | 989.4 TFLOP/s | 3350 GB/s |
 
-The floor uses `peak` so that no honest choice of precision can beat it.
+The floor uses `peak` so that no honest choice of precision can beat it. Accelerators are provisioned by the
+operator, so the declared chip is known. Some users measure only ~330 TFLOP/s for FP8 with FP32 accumulate on the
+RTX 4090; using the datasheet 660.6 keeps the floor valid either way, at the cost of a looser cap (1/eta = 11.4).
 
 ## Student
 
 - Compute profile of BERT-base: 85M non-embedding parameters, 110M total, sequence length 384 [model card].
 - Batch size and training throughput per chip from the Lambda benchmark (BERT-base SQuAD, FP16) [measured],
-  giving the honest step time and eta = 0.18 (RTX 4090), 0.21 (A10), 0.28 (A100), 0.08 (H100) against `peak`.
+  giving the honest step time and eta = 0.09 (RTX 4090), 0.21 (A10), 0.28 (A100), 0.08 (H100) against `peak`.
+- Batch per chip: 96 (RTX 4090), 80 (A10), 320 (A100), 320 (H100); single GPU, FP16 mixed precision.
 - A student that distils from a Llama-3 teacher must also produce its 128k-token vocabulary. This output layer
   is **not** included in the floor of experiments E1-E4: the floor stays valid, but the hollow advantage is
   understated. The regime map (`map`) does include it.

@@ -11,7 +11,8 @@ A claim is rejected if the tenant's declared accelerators could not have perform
 
 This repository contains the event-level simulator, the test, the theory used in the letter, every result file and
 the script that draws Fig. 3. **The simulator models timing only** (computation, label traffic, commits); no model
-is trained. See [`ASSUMPTIONS.md`](ASSUMPTIONS.md) for every modelling choice and where its value comes from.
+is trained. See [`ASSUMPTIONS.md`](ASSUMPTIONS.md) for every modelling choice and where its value comes from,
+and [`PROOFS.md`](PROOFS.md) for the full proofs of the propositions and the tightness bound.
 
 ## Layout
 
