@@ -1,6 +1,6 @@
 # FLOOR: Passive Bounds on Claimed Work in Federated Distillation over O-RAN
 
-Simulation code for the letter
+Simulation code for the letter (repository: https://github.com/KhNediem/CFP-Floor)
 
 > N. Khalfallah, R. Boussada, L. Nasraoui, and M. Guizani, "FLOOR: Passive Bounds on Claimed Work in Federated
 > Distillation over O-RAN," submitted to *IEEE Networking Letters*, 2026.

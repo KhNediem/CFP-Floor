@@ -16,6 +16,8 @@ DS = ROOT / "datasets"
 LAMBDA_URL = "https://raw.githubusercontent.com/lambdal/deeplearning-benchmark/master/pytorch/{name}"
 LAMBDA_FILES = ["pytorch-train-throughput-fp16.csv", "pytorch-train-bs-fp16.csv",
                 "pytorch-train-throughput-v2-fp16.csv"]
+# Loaded by data.lambda_eta but not used by any result of the letter: a different upstream version only warns.
+OPTIONAL = {"lambda_gpu_benchmarks/pytorch-train-throughput-v2-fp16.csv"}
 
 
 def sha256(path):
@@ -44,19 +46,21 @@ def check():
     for line in (DS / "SHA256SUMS").read_text().splitlines():
         digest, rel = line.split(maxsplit=1)
         expected[rel.strip()] = digest
-    missing, changed = [], []
+    missing, changed, optional_changed = [], [], []
     for rel, digest in expected.items():
         p = DS / rel
         if not p.exists():
             missing.append(rel)
         elif sha256(p) != digest:
-            changed.append(rel)
-    ok = len(expected) - len(missing) - len(changed)
+            (optional_changed if rel in OPTIONAL else changed).append(rel)
+    ok = len(expected) - len(missing) - len(changed) - len(optional_changed)
     print(f"\n{ok}/{len(expected)} dataset files present and identical to those used for the letter")
     for rel in missing:
         print(f"  missing  {rel}")
     for rel in changed:
         print(f"  changed  {rel}   (the upstream file may have been updated; results can differ)")
+    for rel in optional_changed:
+        print(f"  changed  {rel}   (not used by any result of the letter; results are unaffected)")
     if missing:
         print("\nSee DATA.md for the Zenodo datasets.")
     return not missing and not changed
