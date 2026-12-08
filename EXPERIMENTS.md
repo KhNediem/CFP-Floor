@@ -98,3 +98,6 @@ Proposition 1 (full B x L tokens per step, every weight trained, synchronous ste
 5. Still 0 rejections in the 5 760 worst-case rounds (smallest slack 2.24 ms); 25 unit tests pass.
 6. Re-review fixes: PROOFS.md Proposition 2 "if" direction now uses a pigeonhole step (the straddling
    step may use an earlier batch). Counting-only k exceeds T/D = 10 because honest tenants also wait for labels.
+7. Fourth review (8 Dec): the count cap is now E_max * min(M, M_hat), with M from the job specification
+   (referee_v2.check and hollow_max_claim). Simulated tenants never request more than M batches, so every
+   result file is byte-identical after the change (re-run and compared).

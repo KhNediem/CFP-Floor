@@ -1,7 +1,7 @@
 """The xApp checks of the letter (Section III, eqs. 3-4) applied to what the watcher observed.
 
 Deterministic: no calibration, no alpha.  Margins: 2*d_min (two traversals) and 2*eps (two timestamps).
-exact=False (the test the letter uses): step floor phi (compute only, sound even with gradient accumulation) and
+exact=False (the test the letter uses): step floor phi (compute only, sound under micro-batching) and
     phi_U after the k-th label completion (sound under micro-batching).
 exact=True (the exact variant of Proposition 2: no micro-batching, no accumulation, labels in order): step floor
     phi + phi_U (updates are sequential) and phi_B + phi_U after a label completion.
@@ -34,6 +34,7 @@ def check(obs, N, floors, spec, exact=False):
     eps, d = spec.eps, spec.d_min
     u, t0 = obs["u"], obs["t0"]
     Mhat = int(np.floor(bytes_by(obs, u) / obs["spec_bytes"] + 1e-9))
+    Mhat = min(Mhat, spec.M)             # capped at the M batches of the job specification (label reuse) / max queries (fresh)
     count_ok = N <= spec.E_max * Mhat
     window_slack = (u - t0) - (N * _step_floor(floors, exact) + 2 * d - 2 * eps)
     C = label_completion_times(obs)
@@ -58,7 +59,7 @@ def hollow_max_claim(obs, floors, spec, exact=False):
     This is BY DEFINITION what the test accepts: the honest side of E3 comes from events.run_honest instead.
     earliest_commit is increasing in N, so a binary search finds the largest N meeting the deadline; the count
     check is then enforced by stepping down."""
-    n_max = spec.E_max * len(label_completion_times(obs))
+    n_max = spec.E_max * min(len(label_completion_times(obs)), spec.M)
     lo, hi = 0, n_max
     while lo < hi:                                   # largest N with earliest_commit(N) <= D
         mid = (lo + hi + 1) // 2

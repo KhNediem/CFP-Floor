@@ -18,7 +18,7 @@ For tenant *i* (the index is dropped below):
 | `E` | `E_max`, the maximum number of uses of one labelled batch (1 in fresh-label mode) |
 | `t0, u` | watcher timestamps of START and COMMIT |
 | `Ĉ_k` | watcher time at which it has seen the complete labels of `k` batches |
-| `M̂` | number of labelled batches counted by the watcher (bytes / fixed label size per batch) |
+| `M̂` | number of labelled batches counted by the watcher (bytes / fixed label size per batch), capped at the `M` batches of the job specification |
 | `d_min ≥ 0` | lower bound on the one-way delay between the watcher and the tenant |
 | `ε` | maximum timestamp error of the watcher |
 
@@ -55,8 +55,10 @@ times carry no hat.
 
 **Count.** An honest tenant receives the complete labels of every batch it uses, so
 the watcher sees at least `M·size` label bytes, where `M` is the number of batches used.
-Retransmitted bytes are counted again, which can only increase `M̂`. Hence
-`M̂ ≥ M` and, by A3, `N ≤ E·M ≤ E·M̂`.
+Retransmitted bytes are counted again, which can only increase the raw count. Hence
+the raw count is at least `M`, so the capped count `M̂ = min(M, raw count)` equals `M` and, by A3,
+`N ≤ E·M = E·M̂`. The cap at `M` stops a tenant from raising its count by requesting labels for
+extra batches.
 
 **Window.** START passes the watcher before it reaches the tenant, so
 `s ≥ t0_true + d_min ≥ t0 − ε + d_min`. COMMIT leaves the tenant before it passes the watcher,
