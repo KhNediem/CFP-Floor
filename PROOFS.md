@@ -1,5 +1,7 @@
 # Proofs
 
+(Submitted with the paper as supplementary material.)
+
 Full proofs of Propositions 1 and 2 and of the tightness bound in the paper
 "FLOOR: Passive Bounds on Claimed Work in Federated Distillation over O-RAN".
 
@@ -9,7 +11,7 @@ For tenant *i* (the index is dropped below):
 
 | Symbol | Meaning |
 |---|---|
-| `P` | sum of the fastest dense floating-point datasheet rates of the declared accelerators |
+| `P` | sum of the fastest dense floating-point datasheet rates of the declared accelerators, at their rated boost clock |
 | `Φ = 6·Θ·B·L` | FLOPs of one training step (2 forward + 4 backward per trained weight and token) |
 | `φ = Φ/P` | step floor; forward floor `φ/3`, backward floor `φ^B = 2φ/3` |
 | `φ^U` | update floor: 8 bytes per parameter read and written at peak memory bandwidth, divided by the number of devices |
@@ -35,14 +37,16 @@ in (2) and (3), and `φ^U` by `φ^BU` in (3).
 ## Assumptions (Section II of the paper)
 
 - A1. The tenant computes only on its declared, operator-provisioned accelerators,
-  in floating point, without structured sparsity. Hence no step completes faster than `φ`
+  in floating point, without structured sparsity, and at most at the rated boost clock
+  (the operator enforces this at provisioning; consumer cards need a locked clock limit). Hence no step completes faster than `φ`
   and no update faster than `φ^U`.
 - A2. Every step processes all `B·L` tokens, trains every weight, and starts from
   the previous update (synchronous training). Hence steps are sequential, and the
   forward pass of step `j+1` cannot start before the update of step `j` ends.
 - A3. The backward pass and the update on a batch need the complete labels of that
   batch. Each labelled batch is used at most `E` times.
-- A4. Labels of a batch have a fixed size and are not compressed.
+- A4. Labels of a batch have a fixed size and are not compressed. Only the trusted teacher
+  sends labels, and the watcher counts label bytes once per TCP sequence number.
 - A5. Computation starts after START reaches the tenant (it needs the model key and
   seed) and ends before COMMIT leaves it (the hash needs the final model).
 
@@ -55,7 +59,9 @@ times carry no hat.
 
 **Count.** An honest tenant receives the complete labels of every batch it uses, so
 the watcher sees at least `M·size` label bytes, where `M` is the number of batches used.
-Retransmitted bytes are counted again, which can only increase the raw count. Hence
+The watcher counts each label byte once (by TCP sequence number), so retransmissions,
+including those a tenant induces through its acknowledgements, neither raise the count nor make
+`Ĉ_k` earlier; the trusted teacher is the only sender, so a tenant cannot pad the labels. Hence
 the raw count is at least `M`, so the capped count `M̂ = min(M, raw count)` equals `M` and, by A3,
 `N ≤ E·M = E·M̂`. The cap at `M` stops a tenant from raising its count by requesting labels for
 extra batches.

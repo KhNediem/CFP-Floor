@@ -101,3 +101,5 @@ Proposition 1 (full B x L tokens per step, every weight trained, synchronous ste
 7. Fourth review (8 Dec): the count cap is now E_max * min(M, M_hat), with M from the job specification
    (referee_v2.check and hollow_max_claim). Simulated tenants never request more than M batches, so every
    result file is byte-identical after the change (re-run and compared).
+8. Fifth (fresh) review: no code change. Paper text adds the clock assumption (with the overclock tolerance above,
+   computed from v2_e1_soundness.csv), counting label bytes once per TCP sequence number, and the payment framing.

@@ -79,3 +79,13 @@ RTX 4090; using the datasheet 660.6 keeps the floor valid either way, at the cos
 - Label-reuse mode: `M = 20` labelled batches, each used at most `E_max` = 5 (or 50) times.
 - E1: 500 rounds per configuration; deadlines at about 70% of the time an honest tenant needs.
 - E3/E4: hollow claim = the largest claim the test accepts at the deadline (cross-checked by exhaustive search).
+
+## Added after the fifth review (8 Dec 2026)
+- Clock: accelerators run at most at their rated boost clock (operator-enforced; consumer cards need a locked
+  clock limit). A tenant at peak tolerates only about 0.5-2% overclocking (smallest margin / claim in E1 at eta = 1);
+  a tenant at its measured efficiency would need to run 1/eta = 3.6-12.4x faster to be flagged. Alternatively, a
+  headroom h in P keeps soundness under overclocking up to h, at the price of a cap (1+h)/eta.
+- Byte counting: label bytes are counted once per TCP sequence number; only the trusted teacher sends labels.
+  The simulator models no retransmissions, so results are unaffected.
+- Peak-tolerance numbers: min over E1 rows with eta = 1 of v2_min_slack_steps / mean_claim:
+  A100 0.53%, H100 0.84%, A10 1.49%, RTX 4090 1.96%.
