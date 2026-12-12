@@ -3,7 +3,7 @@
 (Submitted with the paper as supplementary material.)
 
 Full proofs of Propositions 1 and 2 and of the tightness bound in the paper
-"FLOOR: Passive Bounds on Claimed Work in Federated Distillation over O-RAN".
+"Passive Timing Bounds on Claimed Training Work in Federated Distillation over O-RAN".
 
 ## Notation
 
@@ -17,7 +17,7 @@ For tenant *i* (the index is dropped below):
 | `φ^U` | update floor: 8 bytes per parameter read and written at peak memory bandwidth, divided by the number of devices |
 | `φ^BU = φ^B + φ^U` | floor of a full backward pass and update |
 | `r = φ^U/φ` | update-to-step ratio (0.2%–3.1% on the chips of the paper) |
-| `E` | `E_max`, the maximum number of uses of one labelled batch (1 in fresh-label mode) |
+| `E` | `E_max`, the maximum number of uses of one labelled batch (1 without label reuse) |
 | `t0, u` | watcher timestamps of START and COMMIT |
 | `Ĉ_k` | watcher time at which it has seen the complete labels of `k` batches |
 | `M̂` | number of labelled batches counted by the watcher (bytes / fixed label size per batch), capped at the `M` batches of the job specification |
@@ -162,7 +162,7 @@ more steps, plus two, than the exact boundary. A check over 200,000 random trace
 (`E ∈ 1..7`, `M̂ ∈ 1..7`, `r` from 0.2% to 60%) found no violation; the largest value
 of `N_d − (1+r)N_e − 5/3` was −0.008.
 
-## Hollow-tenant advantage (eq. 5)
+## Over-claim factor of a hollow tenant (eq. 6)
 
 Under label reuse, a hollow tenant that commits at the deadline `D` is accepted for
 about `min(E·M̂, D/φ)` steps (window and count), while an honest tenant with true step

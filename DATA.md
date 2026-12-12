@@ -4,7 +4,7 @@ The experiments read three public datasets from `datasets/` (next to `kdsim/`). 
 download them from their sources, place the files as shown, and run `python scripts/fetch_data.py`, which downloads
 the Lambda files automatically and checks every input against [`datasets/SHA256SUMS`](datasets/SHA256SUMS).
 
-The unit tests and `plot_fig_v2_regimes.py` need no dataset.
+The unit tests and the two plotting scripts (`plot_fig_v2_regimes.py`, `plot_fig_gain.py`) need no dataset.
 
 | Folder | What it is | Used for | Source | Licence |
 |---|---|---|---|---|

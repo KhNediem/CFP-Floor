@@ -49,7 +49,7 @@ def eta_from_throughput(chip, samples_per_s, batch, seq=config.STUDENT["seq"]):
     return student_floor_ms(chip, batch, seq) / c_ms
 
 
-# ===================================================================================== v2 floors (letter eq. 2)
+# ===================================================================================== v2 floors (letter eq. 1)
 # Compute-only floors over the AGGREGATE peak of the declared accelerators: valid whatever the overlap
 # between steps or the number of devices (memory traffic is not additive across concurrent passes).
 def student_floors_ms(chip, batch, seq=config.STUDENT["seq"], n_devices=1):

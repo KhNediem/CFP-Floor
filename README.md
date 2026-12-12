@@ -10,7 +10,7 @@ passive network metadata: when a round starts and commits, and how many bytes of
 A claim is rejected if the tenant's declared accelerators could not have performed it in the observed time.
 
 This repository contains the event-level simulator, the test, the theory used in the letter, every result file and
-the script that draws Fig. 3. **The simulator models timing only** (computation, label traffic, commits); no model
+the scripts that draw Figs. 3 and 4. **The simulator models timing only** (computation, label traffic, commits); no model
 is trained. See [`ASSUMPTIONS.md`](ASSUMPTIONS.md) for every modelling choice and where its value comes from,
 and [`PROOFS.md`](PROOFS.md) for the full proofs of the propositions and the tightness bound.
 
@@ -21,14 +21,15 @@ kdsim/
   config.py              chips, student, teacher, protocol and experiment parameters
   physics.py             floors: phi (compute), phi_U (update), teacher reply floor, label size
   events.py              honest and hollow tenants, teacher, network, watcher observations
-  referee_v2.py          the test of the letter (eqs. 3-4), its exact variant (Prop. 2), the teacher check
+  referee_v2.py          the test of the letter (eqs. 2-3), its exact variant (Prop. 2), the teacher check
   theory_v2.py           closed-form advantages (Sec. III-D)
   experiments_v2.py      all experiments; run_v2.py is the entry point
   data.py, noise.py, sim.py   loaders for the measured datasets and delay paths
-  plot_fig_v2_regimes.py redraws Fig. 3 from results/v2_e3_regimes.csv
+  plot_fig_v2_regimes.py redraws Fig. 3 from results/v2_e3_regimes.csv and v2_regime_map.csv
+  plot_fig_gain.py       draws Fig. 4 from results/v2_e4_cap.csv
   tests/test_v2.py       25 unit tests (no dataset needed)
   results/               the CSV files behind every number of the letter
-  figures/               Fig. 3
+  figures/               Figs. 3 and 4
 datasets/                measured inputs (not redistributed; see DATA.md)
 ```
 
@@ -40,6 +41,7 @@ pip install -r requirements.txt
 cd kdsim
 python -m pytest -q tests/test_v2.py                    # 25 tests, no data needed
 python plot_fig_v2_regimes.py                           # redraw Fig. 3 from the shipped results
+python plot_fig_gain.py                                 # redraw Fig. 4 from the shipped results
 ```
 
 To re-run the experiments, first get the datasets (see [`DATA.md`](DATA.md)), then:
@@ -59,11 +61,11 @@ files in `results/` byte for byte.
 | Letter | Experiment | Result file |
 |---|---|---|
 | Table I: rounds, alarms, margins | `e1` | `results/v2_e1_soundness.csv` |
-| Table I: advantage k vs deadline | `e4` | `results/v2_e4_cap.csv` |
+| Fig. 4 and Sec. IV: advantage k vs deadline | `e4` | `results/v2_e4_cap.csv` |
 | Worst-case soundness (5,760 rounds) | `e1w` | `results/v2_e1_worst.csv` |
 | Broken assumptions | `e1b` | `results/v2_e1b_violations.csv` |
-| Fig. 3 (advantage vs round trip and deadline) | `e3` | `results/v2_e3_regimes.csv` |
-| Teacher/student pairs where timing helps | `map` | `results/v2_regime_map.csv` |
+| Fig. 3 (over-claim vs teacher reply time) | `e3` | `results/v2_e3_regimes.csv` |
+| Teacher/student pairs where timing helps (ticks in Fig. 3) | `map` | `results/v2_regime_map.csv` |
 | H100 with a faster teacher | `e4t` | `results/v2_e4_teacher_sens.csv` |
 
 [`EXPERIMENTS.md`](EXPERIMENTS.md) describes the design of each experiment and the history of the audits.

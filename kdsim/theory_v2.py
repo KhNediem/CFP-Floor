@@ -15,7 +15,7 @@ def k_count_fresh(tau, c):
 
 
 def k_reuse(E_max, M, D, c, phi):
-    """Label reuse (eq. 5): min(E_max M, D/phi) / min(E_max M, D/c), for a tenant that does not wait for labels."""
+    """Label reuse (eq. 6): min(E_max M, D/phi) / min(E_max M, D/c), for a tenant that does not wait for labels."""
     cap = E_max * M
     return min(cap, D / phi) / min(cap, D / c)
 

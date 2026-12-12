@@ -1,4 +1,4 @@
-"""The xApp checks of the letter (Section III, eqs. 3-4) applied to what the watcher observed.
+"""The xApp checks of the letter (Section III, eqs. 2-3) applied to what the watcher observed.
 
 Deterministic: no calibration, no alpha.  Margins: 2*d_min (two traversals) and 2*eps (two timestamps).
 exact=False (the test the letter uses): step floor phi (compute only, sound under micro-batching) and
@@ -47,7 +47,7 @@ def check(obs, N, floors, spec, exact=False):
 
 
 def earliest_commit(obs, N, floors, spec, exact=False):
-    """Earliest watcher time at which a COMMIT claiming N steps passes eqs. 3-4 (ignores the count check)."""
+    """Earliest watcher time at which a COMMIT claiming N steps passes eqs. 2-3 (ignores the count check)."""
     u = obs["t0"] + N * _step_floor(floors, exact) + 2 * spec.d_min - 2 * spec.eps
     Ck, need = _label_need(N, label_completion_times(obs), floors, spec, exact)
     u = float(max(u, np.max(Ck + need))) if Ck.size else float(u)
