@@ -1,0 +1,433 @@
+case,E_max,chip,D_over_T,honest_rejection_rate,Mhat_error,k_hollow
+"QUIC, provoked retransmissions x1.25",5,A10,0.1,0.0,0.0,2.0
+"QUIC, provoked retransmissions x1.25",5,A10,0.2,0.0,1.0,2.059
+"QUIC, provoked retransmissions x1.25",5,A10,0.3,0.0,2.0,2.037
+"QUIC, provoked retransmissions x1.25",5,A10,0.5,0.0,4.0,1.979
+"QUIC, provoked retransmissions x1.25",5,A10,0.7,0.0,0.0,1.471
+"QUIC, provoked retransmissions x1.25",5,A10,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.25",5,A100-SXM,0.1,0.0,0.0,1.4
+"QUIC, provoked retransmissions x1.25",5,A100-SXM,0.2,0.0,1.0,1.188
+"QUIC, provoked retransmissions x1.25",5,A100-SXM,0.3,0.0,1.0,1.346
+"QUIC, provoked retransmissions x1.25",5,A100-SXM,0.5,0.0,2.0,1.277
+"QUIC, provoked retransmissions x1.25",5,A100-SXM,0.7,0.0,3.0,1.25
+"QUIC, provoked retransmissions x1.25",5,A100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.25",5,H100-SXM,0.1,0.0,0.0,2.0
+"QUIC, provoked retransmissions x1.25",5,H100-SXM,0.2,0.0,1.0,1.562
+"QUIC, provoked retransmissions x1.25",5,H100-SXM,0.3,0.0,1.0,1.346
+"QUIC, provoked retransmissions x1.25",5,H100-SXM,0.5,0.0,2.0,1.277
+"QUIC, provoked retransmissions x1.25",5,H100-SXM,0.7,0.0,3.0,1.25
+"QUIC, provoked retransmissions x1.25",5,H100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.25",5,RTX4090,0.1,0.0,0.0,2.0
+"QUIC, provoked retransmissions x1.25",5,RTX4090,0.2,0.0,1.0,1.562
+"QUIC, provoked retransmissions x1.25",5,RTX4090,0.3,0.0,1.0,1.346
+"QUIC, provoked retransmissions x1.25",5,RTX4090,0.5,0.0,2.0,1.277
+"QUIC, provoked retransmissions x1.25",5,RTX4090,0.7,0.0,3.0,1.25
+"QUIC, provoked retransmissions x1.25",5,RTX4090,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.25",50,A10,0.1,0.0,0.0,4.778
+"QUIC, provoked retransmissions x1.25",50,A10,0.2,0.0,0.0,4.765
+"QUIC, provoked retransmissions x1.25",50,A10,0.3,0.0,0.0,3.378
+"QUIC, provoked retransmissions x1.25",50,A10,0.5,0.0,0.0,2.017
+"QUIC, provoked retransmissions x1.25",50,A10,0.7,0.0,0.0,1.439
+"QUIC, provoked retransmissions x1.25",50,A10,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x1.25",50,A100-SXM,0.1,0.0,2.0,3.633
+"QUIC, provoked retransmissions x1.25",50,A100-SXM,0.2,0.0,1.0,3.619
+"QUIC, provoked retransmissions x1.25",50,A100-SXM,0.3,0.0,0.0,3.436
+"QUIC, provoked retransmissions x1.25",50,A100-SXM,0.5,0.0,0.0,2.033
+"QUIC, provoked retransmissions x1.25",50,A100-SXM,0.7,0.0,0.0,1.443
+"QUIC, provoked retransmissions x1.25",50,A100-SXM,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x1.25",50,H100-SXM,0.1,0.0,1.0,3.659
+"QUIC, provoked retransmissions x1.25",50,H100-SXM,0.2,0.0,2.0,3.261
+"QUIC, provoked retransmissions x1.25",50,H100-SXM,0.3,0.0,4.0,3.26
+"QUIC, provoked retransmissions x1.25",50,H100-SXM,0.5,0.0,0.0,2.049
+"QUIC, provoked retransmissions x1.25",50,H100-SXM,0.7,0.0,0.0,1.449
+"QUIC, provoked retransmissions x1.25",50,H100-SXM,1.0,0.0,0.0,1.006
+"QUIC, provoked retransmissions x1.25",50,RTX4090,0.1,0.0,3.0,9.043
+"QUIC, provoked retransmissions x1.25",50,RTX4090,0.2,0.0,0.0,5.181
+"QUIC, provoked retransmissions x1.25",50,RTX4090,0.3,0.0,0.0,3.411
+"QUIC, provoked retransmissions x1.25",50,RTX4090,0.5,0.0,0.0,2.024
+"QUIC, provoked retransmissions x1.25",50,RTX4090,0.7,0.0,0.0,1.441
+"QUIC, provoked retransmissions x1.25",50,RTX4090,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x1.5",5,A10,0.1,0.0,1.0,2.714
+"QUIC, provoked retransmissions x1.5",5,A10,0.2,0.0,3.0,2.529
+"QUIC, provoked retransmissions x1.5",5,A10,0.3,0.0,4.0,2.407
+"QUIC, provoked retransmissions x1.5",5,A10,0.5,0.0,4.0,2.083
+"QUIC, provoked retransmissions x1.5",5,A10,0.7,0.0,0.0,1.471
+"QUIC, provoked retransmissions x1.5",5,A10,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.5",5,A100-SXM,0.1,0.0,0.0,1.4
+"QUIC, provoked retransmissions x1.5",5,A100-SXM,0.2,0.0,2.0,1.5
+"QUIC, provoked retransmissions x1.5",5,A100-SXM,0.3,0.0,3.0,1.577
+"QUIC, provoked retransmissions x1.5",5,A100-SXM,0.5,0.0,5.0,1.574
+"QUIC, provoked retransmissions x1.5",5,A100-SXM,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x1.5",5,A100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.5",5,H100-SXM,0.1,0.0,0.0,2.4
+"QUIC, provoked retransmissions x1.5",5,H100-SXM,0.2,0.0,2.0,1.875
+"QUIC, provoked retransmissions x1.5",5,H100-SXM,0.3,0.0,3.0,1.731
+"QUIC, provoked retransmissions x1.5",5,H100-SXM,0.5,0.0,5.0,1.596
+"QUIC, provoked retransmissions x1.5",5,H100-SXM,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x1.5",5,H100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.5",5,RTX4090,0.1,0.0,0.0,2.2
+"QUIC, provoked retransmissions x1.5",5,RTX4090,0.2,0.0,2.0,1.875
+"QUIC, provoked retransmissions x1.5",5,RTX4090,0.3,0.0,3.0,1.731
+"QUIC, provoked retransmissions x1.5",5,RTX4090,0.5,0.0,5.0,1.596
+"QUIC, provoked retransmissions x1.5",5,RTX4090,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x1.5",5,RTX4090,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x1.5",50,A10,0.1,0.0,0.0,4.778
+"QUIC, provoked retransmissions x1.5",50,A10,0.2,0.0,0.0,4.765
+"QUIC, provoked retransmissions x1.5",50,A10,0.3,0.0,0.0,3.378
+"QUIC, provoked retransmissions x1.5",50,A10,0.5,0.0,0.0,2.017
+"QUIC, provoked retransmissions x1.5",50,A10,0.7,0.0,0.0,1.439
+"QUIC, provoked retransmissions x1.5",50,A10,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x1.5",50,A100-SXM,0.1,0.0,4.0,3.633
+"QUIC, provoked retransmissions x1.5",50,A100-SXM,0.2,0.0,1.0,3.619
+"QUIC, provoked retransmissions x1.5",50,A100-SXM,0.3,0.0,0.0,3.436
+"QUIC, provoked retransmissions x1.5",50,A100-SXM,0.5,0.0,0.0,2.033
+"QUIC, provoked retransmissions x1.5",50,A100-SXM,0.7,0.0,0.0,1.443
+"QUIC, provoked retransmissions x1.5",50,A100-SXM,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x1.5",50,H100-SXM,0.1,0.0,2.0,4.268
+"QUIC, provoked retransmissions x1.5",50,H100-SXM,0.2,0.0,5.0,4.076
+"QUIC, provoked retransmissions x1.5",50,H100-SXM,0.3,0.0,4.0,3.509
+"QUIC, provoked retransmissions x1.5",50,H100-SXM,0.5,0.0,0.0,2.049
+"QUIC, provoked retransmissions x1.5",50,H100-SXM,0.7,0.0,0.0,1.449
+"QUIC, provoked retransmissions x1.5",50,H100-SXM,1.0,0.0,0.0,1.006
+"QUIC, provoked retransmissions x1.5",50,RTX4090,0.1,0.0,6.0,10.656
+"QUIC, provoked retransmissions x1.5",50,RTX4090,0.2,0.0,0.0,5.181
+"QUIC, provoked retransmissions x1.5",50,RTX4090,0.3,0.0,0.0,3.411
+"QUIC, provoked retransmissions x1.5",50,RTX4090,0.5,0.0,0.0,2.024
+"QUIC, provoked retransmissions x1.5",50,RTX4090,0.7,0.0,0.0,1.441
+"QUIC, provoked retransmissions x1.5",50,RTX4090,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x2",5,A10,0.1,0.0,3.0,3.429
+"QUIC, provoked retransmissions x2",5,A10,0.2,0.0,6.0,3.412
+"QUIC, provoked retransmissions x2",5,A10,0.3,0.0,9.0,3.333
+"QUIC, provoked retransmissions x2",5,A10,0.5,0.0,4.0,2.083
+"QUIC, provoked retransmissions x2",5,A10,0.7,0.0,0.0,1.471
+"QUIC, provoked retransmissions x2",5,A10,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x2",5,A100-SXM,0.1,0.0,1.0,2.4
+"QUIC, provoked retransmissions x2",5,A100-SXM,0.2,0.0,4.0,2.125
+"QUIC, provoked retransmissions x2",5,A100-SXM,0.3,0.0,6.0,2.154
+"QUIC, provoked retransmissions x2",5,A100-SXM,0.5,0.0,10.0,2.106
+"QUIC, provoked retransmissions x2",5,A100-SXM,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x2",5,A100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x2",5,H100-SXM,0.1,0.0,1.0,3.4
+"QUIC, provoked retransmissions x2",5,H100-SXM,0.2,0.0,4.0,2.5
+"QUIC, provoked retransmissions x2",5,H100-SXM,0.3,0.0,6.0,2.308
+"QUIC, provoked retransmissions x2",5,H100-SXM,0.5,0.0,10.0,2.128
+"QUIC, provoked retransmissions x2",5,H100-SXM,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x2",5,H100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x2",5,RTX4090,0.1,0.0,1.0,3.2
+"QUIC, provoked retransmissions x2",5,RTX4090,0.2,0.0,4.0,2.5
+"QUIC, provoked retransmissions x2",5,RTX4090,0.3,0.0,6.0,2.308
+"QUIC, provoked retransmissions x2",5,RTX4090,0.5,0.0,10.0,2.128
+"QUIC, provoked retransmissions x2",5,RTX4090,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x2",5,RTX4090,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x2",50,A10,0.1,0.0,0.0,4.778
+"QUIC, provoked retransmissions x2",50,A10,0.2,0.0,0.0,4.765
+"QUIC, provoked retransmissions x2",50,A10,0.3,0.0,0.0,3.378
+"QUIC, provoked retransmissions x2",50,A10,0.5,0.0,0.0,2.017
+"QUIC, provoked retransmissions x2",50,A10,0.7,0.0,0.0,1.439
+"QUIC, provoked retransmissions x2",50,A10,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x2",50,A100-SXM,0.1,0.0,9.0,3.633
+"QUIC, provoked retransmissions x2",50,A100-SXM,0.2,0.0,1.0,3.619
+"QUIC, provoked retransmissions x2",50,A100-SXM,0.3,0.0,0.0,3.436
+"QUIC, provoked retransmissions x2",50,A100-SXM,0.5,0.0,0.0,2.033
+"QUIC, provoked retransmissions x2",50,A100-SXM,0.7,0.0,0.0,1.443
+"QUIC, provoked retransmissions x2",50,A100-SXM,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x2",50,H100-SXM,0.1,0.0,5.0,5.963
+"QUIC, provoked retransmissions x2",50,H100-SXM,0.2,0.0,10.0,5.435
+"QUIC, provoked retransmissions x2",50,H100-SXM,0.3,0.0,4.0,3.509
+"QUIC, provoked retransmissions x2",50,H100-SXM,0.5,0.0,0.0,2.049
+"QUIC, provoked retransmissions x2",50,H100-SXM,0.7,0.0,0.0,1.449
+"QUIC, provoked retransmissions x2",50,H100-SXM,1.0,0.0,0.0,1.006
+"QUIC, provoked retransmissions x2",50,RTX4090,0.1,0.0,6.0,10.753
+"QUIC, provoked retransmissions x2",50,RTX4090,0.2,0.0,0.0,5.181
+"QUIC, provoked retransmissions x2",50,RTX4090,0.3,0.0,0.0,3.411
+"QUIC, provoked retransmissions x2",50,RTX4090,0.5,0.0,0.0,2.024
+"QUIC, provoked retransmissions x2",50,RTX4090,0.7,0.0,0.0,1.441
+"QUIC, provoked retransmissions x2",50,RTX4090,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x3",5,A10,0.1,0.0,6.0,4.857
+"QUIC, provoked retransmissions x3",5,A10,0.2,0.0,12.0,4.882
+"QUIC, provoked retransmissions x3",5,A10,0.3,0.0,11.0,3.704
+"QUIC, provoked retransmissions x3",5,A10,0.5,0.0,4.0,2.083
+"QUIC, provoked retransmissions x3",5,A10,0.7,0.0,0.0,1.471
+"QUIC, provoked retransmissions x3",5,A10,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x3",5,A100-SXM,0.1,0.0,2.0,3.4
+"QUIC, provoked retransmissions x3",5,A100-SXM,0.2,0.0,8.0,3.062
+"QUIC, provoked retransmissions x3",5,A100-SXM,0.3,0.0,12.0,3.115
+"QUIC, provoked retransmissions x3",5,A100-SXM,0.5,0.0,10.0,2.128
+"QUIC, provoked retransmissions x3",5,A100-SXM,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x3",5,A100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x3",5,H100-SXM,0.1,0.0,2.0,4.4
+"QUIC, provoked retransmissions x3",5,H100-SXM,0.2,0.0,8.0,3.617
+"QUIC, provoked retransmissions x3",5,H100-SXM,0.3,0.0,12.0,3.462
+"QUIC, provoked retransmissions x3",5,H100-SXM,0.5,0.0,10.0,2.128
+"QUIC, provoked retransmissions x3",5,H100-SXM,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x3",5,H100-SXM,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x3",5,RTX4090,0.1,0.0,2.0,4.2
+"QUIC, provoked retransmissions x3",5,RTX4090,0.2,0.0,8.0,3.5
+"QUIC, provoked retransmissions x3",5,RTX4090,0.3,0.0,12.0,3.462
+"QUIC, provoked retransmissions x3",5,RTX4090,0.5,0.0,10.0,2.128
+"QUIC, provoked retransmissions x3",5,RTX4090,0.7,0.0,6.0,1.471
+"QUIC, provoked retransmissions x3",5,RTX4090,1.0,0.0,0.0,1.01
+"QUIC, provoked retransmissions x3",50,A10,0.1,0.0,0.0,4.778
+"QUIC, provoked retransmissions x3",50,A10,0.2,0.0,0.0,4.765
+"QUIC, provoked retransmissions x3",50,A10,0.3,0.0,0.0,3.378
+"QUIC, provoked retransmissions x3",50,A10,0.5,0.0,0.0,2.017
+"QUIC, provoked retransmissions x3",50,A10,0.7,0.0,0.0,1.439
+"QUIC, provoked retransmissions x3",50,A10,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x3",50,A100-SXM,0.1,0.0,11.0,3.633
+"QUIC, provoked retransmissions x3",50,A100-SXM,0.2,0.0,1.0,3.619
+"QUIC, provoked retransmissions x3",50,A100-SXM,0.3,0.0,0.0,3.436
+"QUIC, provoked retransmissions x3",50,A100-SXM,0.5,0.0,0.0,2.033
+"QUIC, provoked retransmissions x3",50,A100-SXM,0.7,0.0,0.0,1.443
+"QUIC, provoked retransmissions x3",50,A100-SXM,1.0,0.0,0.0,1.005
+"QUIC, provoked retransmissions x3",50,H100-SXM,0.1,0.0,10.0,8.402
+"QUIC, provoked retransmissions x3",50,H100-SXM,0.2,0.0,10.0,5.435
+"QUIC, provoked retransmissions x3",50,H100-SXM,0.3,0.0,4.0,3.509
+"QUIC, provoked retransmissions x3",50,H100-SXM,0.5,0.0,0.0,2.049
+"QUIC, provoked retransmissions x3",50,H100-SXM,0.7,0.0,0.0,1.449
+"QUIC, provoked retransmissions x3",50,H100-SXM,1.0,0.0,0.0,1.006
+"QUIC, provoked retransmissions x3",50,RTX4090,0.1,0.0,6.0,10.753
+"QUIC, provoked retransmissions x3",50,RTX4090,0.2,0.0,0.0,5.181
+"QUIC, provoked retransmissions x3",50,RTX4090,0.3,0.0,0.0,3.411
+"QUIC, provoked retransmissions x3",50,RTX4090,0.5,0.0,0.0,2.024
+"QUIC, provoked retransmissions x3",50,RTX4090,0.7,0.0,0.0,1.441
+"QUIC, provoked retransmissions x3",50,RTX4090,1.0,0.0,0.0,1.005
+"TCP, deduplicated (retransmissions, duplicates)",5,A10,0.1,0.0,0.0,2.0
+"TCP, deduplicated (retransmissions, duplicates)",5,A10,0.2,0.0,0.0,1.765
+"TCP, deduplicated (retransmissions, duplicates)",5,A10,0.3,0.0,0.0,1.667
+"TCP, deduplicated (retransmissions, duplicates)",5,A10,0.5,0.0,0.0,1.667
+"TCP, deduplicated (retransmissions, duplicates)",5,A10,0.7,0.0,0.0,1.471
+"TCP, deduplicated (retransmissions, duplicates)",5,A10,1.0,0.0,0.0,1.01
+"TCP, deduplicated (retransmissions, duplicates)",5,A100-SXM,0.1,0.0,0.0,1.4
+"TCP, deduplicated (retransmissions, duplicates)",5,A100-SXM,0.2,0.0,0.0,1.188
+"TCP, deduplicated (retransmissions, duplicates)",5,A100-SXM,0.3,0.0,0.0,1.154
+"TCP, deduplicated (retransmissions, duplicates)",5,A100-SXM,0.5,0.0,0.0,1.064
+"TCP, deduplicated (retransmissions, duplicates)",5,A100-SXM,0.7,0.0,0.0,1.029
+"TCP, deduplicated (retransmissions, duplicates)",5,A100-SXM,1.0,0.0,0.0,1.01
+"TCP, deduplicated (retransmissions, duplicates)",5,H100-SXM,0.1,0.0,0.0,2.0
+"TCP, deduplicated (retransmissions, duplicates)",5,H100-SXM,0.2,0.0,0.0,1.25
+"TCP, deduplicated (retransmissions, duplicates)",5,H100-SXM,0.3,0.0,0.0,1.154
+"TCP, deduplicated (retransmissions, duplicates)",5,H100-SXM,0.5,0.0,0.0,1.064
+"TCP, deduplicated (retransmissions, duplicates)",5,H100-SXM,0.7,0.0,0.0,1.029
+"TCP, deduplicated (retransmissions, duplicates)",5,H100-SXM,1.0,0.0,0.0,1.01
+"TCP, deduplicated (retransmissions, duplicates)",5,RTX4090,0.1,0.0,0.0,2.0
+"TCP, deduplicated (retransmissions, duplicates)",5,RTX4090,0.2,0.0,0.0,1.25
+"TCP, deduplicated (retransmissions, duplicates)",5,RTX4090,0.3,0.0,0.0,1.154
+"TCP, deduplicated (retransmissions, duplicates)",5,RTX4090,0.5,0.0,0.0,1.064
+"TCP, deduplicated (retransmissions, duplicates)",5,RTX4090,0.7,0.0,0.0,1.029
+"TCP, deduplicated (retransmissions, duplicates)",5,RTX4090,1.0,0.0,0.0,1.01
+"TCP, deduplicated (retransmissions, duplicates)",50,A10,0.1,0.0,0.0,4.778
+"TCP, deduplicated (retransmissions, duplicates)",50,A10,0.2,0.0,0.0,4.765
+"TCP, deduplicated (retransmissions, duplicates)",50,A10,0.3,0.0,0.0,3.378
+"TCP, deduplicated (retransmissions, duplicates)",50,A10,0.5,0.0,0.0,2.017
+"TCP, deduplicated (retransmissions, duplicates)",50,A10,0.7,0.0,0.0,1.439
+"TCP, deduplicated (retransmissions, duplicates)",50,A10,1.0,0.0,0.0,1.005
+"TCP, deduplicated (retransmissions, duplicates)",50,A100-SXM,0.1,0.0,0.0,3.633
+"TCP, deduplicated (retransmissions, duplicates)",50,A100-SXM,0.2,0.0,0.0,3.619
+"TCP, deduplicated (retransmissions, duplicates)",50,A100-SXM,0.3,0.0,0.0,3.436
+"TCP, deduplicated (retransmissions, duplicates)",50,A100-SXM,0.5,0.0,0.0,2.033
+"TCP, deduplicated (retransmissions, duplicates)",50,A100-SXM,0.7,0.0,0.0,1.443
+"TCP, deduplicated (retransmissions, duplicates)",50,A100-SXM,1.0,0.0,0.0,1.005
+"TCP, deduplicated (retransmissions, duplicates)",50,H100-SXM,0.1,0.0,0.0,3.049
+"TCP, deduplicated (retransmissions, duplicates)",50,H100-SXM,0.2,0.0,0.0,2.717
+"TCP, deduplicated (retransmissions, duplicates)",50,H100-SXM,0.3,0.0,0.0,2.733
+"TCP, deduplicated (retransmissions, duplicates)",50,H100-SXM,0.5,0.0,0.0,2.049
+"TCP, deduplicated (retransmissions, duplicates)",50,H100-SXM,0.7,0.0,0.0,1.449
+"TCP, deduplicated (retransmissions, duplicates)",50,H100-SXM,1.0,0.0,0.0,1.006
+"TCP, deduplicated (retransmissions, duplicates)",50,RTX4090,0.1,0.0,0.0,7.43
+"TCP, deduplicated (retransmissions, duplicates)",50,RTX4090,0.2,0.0,0.0,5.181
+"TCP, deduplicated (retransmissions, duplicates)",50,RTX4090,0.3,0.0,0.0,3.411
+"TCP, deduplicated (retransmissions, duplicates)",50,RTX4090,0.5,0.0,0.0,2.024
+"TCP, deduplicated (retransmissions, duplicates)",50,RTX4090,0.7,0.0,0.0,1.441
+"TCP, deduplicated (retransmissions, duplicates)",50,RTX4090,1.0,0.0,0.0,1.005
+"TCP, not deduplicated, 5% retransmitted",5,A10,0.1,0.0,0.0,2.0
+"TCP, not deduplicated, 5% retransmitted",5,A10,0.2,0.0,0.0,1.765
+"TCP, not deduplicated, 5% retransmitted",5,A10,0.3,0.0,0.0,1.667
+"TCP, not deduplicated, 5% retransmitted",5,A10,0.5,0.0,0.0,1.667
+"TCP, not deduplicated, 5% retransmitted",5,A10,0.7,0.0,0.0,1.471
+"TCP, not deduplicated, 5% retransmitted",5,A10,1.0,0.0,0.0,1.01
+"TCP, not deduplicated, 5% retransmitted",5,A100-SXM,0.1,0.0,0.0,1.4
+"TCP, not deduplicated, 5% retransmitted",5,A100-SXM,0.2,0.0,0.0,1.188
+"TCP, not deduplicated, 5% retransmitted",5,A100-SXM,0.3,0.0,0.0,1.154
+"TCP, not deduplicated, 5% retransmitted",5,A100-SXM,0.5,0.0,0.0,1.064
+"TCP, not deduplicated, 5% retransmitted",5,A100-SXM,0.7,0.0,0.0,1.029
+"TCP, not deduplicated, 5% retransmitted",5,A100-SXM,1.0,0.0,0.0,1.01
+"TCP, not deduplicated, 5% retransmitted",5,H100-SXM,0.1,0.0,0.0,2.0
+"TCP, not deduplicated, 5% retransmitted",5,H100-SXM,0.2,0.0,0.0,1.25
+"TCP, not deduplicated, 5% retransmitted",5,H100-SXM,0.3,0.0,0.0,1.154
+"TCP, not deduplicated, 5% retransmitted",5,H100-SXM,0.5,0.0,0.0,1.064
+"TCP, not deduplicated, 5% retransmitted",5,H100-SXM,0.7,0.0,0.0,1.029
+"TCP, not deduplicated, 5% retransmitted",5,H100-SXM,1.0,0.0,0.0,1.01
+"TCP, not deduplicated, 5% retransmitted",5,RTX4090,0.1,0.0,0.0,2.0
+"TCP, not deduplicated, 5% retransmitted",5,RTX4090,0.2,0.0,0.0,1.25
+"TCP, not deduplicated, 5% retransmitted",5,RTX4090,0.3,0.0,0.0,1.154
+"TCP, not deduplicated, 5% retransmitted",5,RTX4090,0.5,0.0,0.0,1.064
+"TCP, not deduplicated, 5% retransmitted",5,RTX4090,0.7,0.0,0.0,1.029
+"TCP, not deduplicated, 5% retransmitted",5,RTX4090,1.0,0.0,0.0,1.01
+"TCP, not deduplicated, 5% retransmitted",50,A10,0.1,0.0,0.0,4.778
+"TCP, not deduplicated, 5% retransmitted",50,A10,0.2,0.0,0.0,4.765
+"TCP, not deduplicated, 5% retransmitted",50,A10,0.3,0.0,0.0,3.378
+"TCP, not deduplicated, 5% retransmitted",50,A10,0.5,0.0,0.0,2.017
+"TCP, not deduplicated, 5% retransmitted",50,A10,0.7,0.0,0.0,1.439
+"TCP, not deduplicated, 5% retransmitted",50,A10,1.0,0.0,0.0,1.005
+"TCP, not deduplicated, 5% retransmitted",50,A100-SXM,0.1,0.0,0.0,3.633
+"TCP, not deduplicated, 5% retransmitted",50,A100-SXM,0.2,0.0,1.0,3.619
+"TCP, not deduplicated, 5% retransmitted",50,A100-SXM,0.3,0.0,0.0,3.436
+"TCP, not deduplicated, 5% retransmitted",50,A100-SXM,0.5,0.0,0.0,2.033
+"TCP, not deduplicated, 5% retransmitted",50,A100-SXM,0.7,0.0,0.0,1.443
+"TCP, not deduplicated, 5% retransmitted",50,A100-SXM,1.0,0.0,0.0,1.005
+"TCP, not deduplicated, 5% retransmitted",50,H100-SXM,0.1,0.0,0.0,3.049
+"TCP, not deduplicated, 5% retransmitted",50,H100-SXM,0.2,0.0,0.0,2.717
+"TCP, not deduplicated, 5% retransmitted",50,H100-SXM,0.3,0.0,0.0,2.733
+"TCP, not deduplicated, 5% retransmitted",50,H100-SXM,0.5,0.0,0.0,2.049
+"TCP, not deduplicated, 5% retransmitted",50,H100-SXM,0.7,0.0,0.0,1.449
+"TCP, not deduplicated, 5% retransmitted",50,H100-SXM,1.0,0.0,0.0,1.006
+"TCP, not deduplicated, 5% retransmitted",50,RTX4090,0.1,0.0,0.0,7.43
+"TCP, not deduplicated, 5% retransmitted",50,RTX4090,0.2,0.0,0.0,5.181
+"TCP, not deduplicated, 5% retransmitted",50,RTX4090,0.3,0.0,0.0,3.411
+"TCP, not deduplicated, 5% retransmitted",50,RTX4090,0.5,0.0,0.0,2.024
+"TCP, not deduplicated, 5% retransmitted",50,RTX4090,0.7,0.0,0.0,1.441
+"TCP, not deduplicated, 5% retransmitted",50,RTX4090,1.0,0.0,0.0,1.005
+TLS 1.3 framing,5,A10,0.1,0.0,0.0,2.0
+TLS 1.3 framing,5,A10,0.2,0.0,0.0,1.765
+TLS 1.3 framing,5,A10,0.3,0.0,0.0,1.667
+TLS 1.3 framing,5,A10,0.5,0.0,0.0,1.667
+TLS 1.3 framing,5,A10,0.7,0.0,0.0,1.471
+TLS 1.3 framing,5,A10,1.0,0.0,0.0,1.01
+TLS 1.3 framing,5,A100-SXM,0.1,0.0,0.0,1.4
+TLS 1.3 framing,5,A100-SXM,0.2,0.0,0.0,1.188
+TLS 1.3 framing,5,A100-SXM,0.3,0.0,0.0,1.154
+TLS 1.3 framing,5,A100-SXM,0.5,0.0,0.0,1.064
+TLS 1.3 framing,5,A100-SXM,0.7,0.0,0.0,1.029
+TLS 1.3 framing,5,A100-SXM,1.0,0.0,0.0,1.01
+TLS 1.3 framing,5,H100-SXM,0.1,0.0,0.0,2.0
+TLS 1.3 framing,5,H100-SXM,0.2,0.0,0.0,1.25
+TLS 1.3 framing,5,H100-SXM,0.3,0.0,0.0,1.154
+TLS 1.3 framing,5,H100-SXM,0.5,0.0,0.0,1.064
+TLS 1.3 framing,5,H100-SXM,0.7,0.0,0.0,1.029
+TLS 1.3 framing,5,H100-SXM,1.0,0.0,0.0,1.01
+TLS 1.3 framing,5,RTX4090,0.1,0.0,0.0,2.0
+TLS 1.3 framing,5,RTX4090,0.2,0.0,0.0,1.25
+TLS 1.3 framing,5,RTX4090,0.3,0.0,0.0,1.154
+TLS 1.3 framing,5,RTX4090,0.5,0.0,0.0,1.064
+TLS 1.3 framing,5,RTX4090,0.7,0.0,0.0,1.029
+TLS 1.3 framing,5,RTX4090,1.0,0.0,0.0,1.01
+TLS 1.3 framing,50,A10,0.1,0.0,0.0,4.778
+TLS 1.3 framing,50,A10,0.2,0.0,0.0,4.765
+TLS 1.3 framing,50,A10,0.3,0.0,0.0,3.378
+TLS 1.3 framing,50,A10,0.5,0.0,0.0,2.017
+TLS 1.3 framing,50,A10,0.7,0.0,0.0,1.439
+TLS 1.3 framing,50,A10,1.0,0.0,0.0,1.005
+TLS 1.3 framing,50,A100-SXM,0.1,0.0,0.0,3.633
+TLS 1.3 framing,50,A100-SXM,0.2,0.0,0.0,3.619
+TLS 1.3 framing,50,A100-SXM,0.3,0.0,0.0,3.436
+TLS 1.3 framing,50,A100-SXM,0.5,0.0,0.0,2.033
+TLS 1.3 framing,50,A100-SXM,0.7,0.0,0.0,1.443
+TLS 1.3 framing,50,A100-SXM,1.0,0.0,0.0,1.005
+TLS 1.3 framing,50,H100-SXM,0.1,0.0,0.0,3.049
+TLS 1.3 framing,50,H100-SXM,0.2,0.0,0.0,2.717
+TLS 1.3 framing,50,H100-SXM,0.3,0.0,0.0,2.733
+TLS 1.3 framing,50,H100-SXM,0.5,0.0,0.0,2.049
+TLS 1.3 framing,50,H100-SXM,0.7,0.0,0.0,1.449
+TLS 1.3 framing,50,H100-SXM,1.0,0.0,0.0,1.006
+TLS 1.3 framing,50,RTX4090,0.1,0.0,0.0,7.43
+TLS 1.3 framing,50,RTX4090,0.2,0.0,0.0,5.181
+TLS 1.3 framing,50,RTX4090,0.3,0.0,0.0,3.411
+TLS 1.3 framing,50,RTX4090,0.5,0.0,0.0,2.024
+TLS 1.3 framing,50,RTX4090,0.7,0.0,0.0,1.441
+TLS 1.3 framing,50,RTX4090,1.0,0.0,0.0,1.005
+capture loss 0.1%,5,A10,0.1,0.0,0.0,2.0
+capture loss 0.1%,5,A10,0.2,0.0,0.0,1.765
+capture loss 0.1%,5,A10,0.3,0.0,0.0,1.667
+capture loss 0.1%,5,A10,0.5,0.0,0.0,1.667
+capture loss 0.1%,5,A10,0.7,0.0,0.0,1.471
+capture loss 0.1%,5,A10,1.0,0.0,0.0,1.01
+capture loss 0.1%,5,A100-SXM,0.1,0.0,0.0,1.4
+capture loss 0.1%,5,A100-SXM,0.2,0.0,0.0,1.188
+capture loss 0.1%,5,A100-SXM,0.3,0.0,0.0,1.154
+capture loss 0.1%,5,A100-SXM,0.5,0.0,0.0,1.064
+capture loss 0.1%,5,A100-SXM,0.7,0.0,0.0,1.029
+capture loss 0.1%,5,A100-SXM,1.0,0.0,0.0,1.01
+capture loss 0.1%,5,H100-SXM,0.1,0.0,0.0,2.0
+capture loss 0.1%,5,H100-SXM,0.2,0.0,0.0,1.25
+capture loss 0.1%,5,H100-SXM,0.3,0.0,0.0,1.154
+capture loss 0.1%,5,H100-SXM,0.5,0.0,0.0,1.064
+capture loss 0.1%,5,H100-SXM,0.7,0.0,0.0,1.029
+capture loss 0.1%,5,H100-SXM,1.0,0.0,0.0,1.01
+capture loss 0.1%,5,RTX4090,0.1,0.0,0.0,2.0
+capture loss 0.1%,5,RTX4090,0.2,0.0,0.0,1.25
+capture loss 0.1%,5,RTX4090,0.3,0.0,0.0,1.154
+capture loss 0.1%,5,RTX4090,0.5,0.0,0.0,1.064
+capture loss 0.1%,5,RTX4090,0.7,0.0,0.0,1.029
+capture loss 0.1%,5,RTX4090,1.0,0.0,0.0,1.01
+capture loss 0.1%,50,A10,0.1,0.0,0.0,4.778
+capture loss 0.1%,50,A10,0.2,0.0,0.0,4.765
+capture loss 0.1%,50,A10,0.3,0.0,0.0,3.378
+capture loss 0.1%,50,A10,0.5,0.0,0.0,2.017
+capture loss 0.1%,50,A10,0.7,0.0,0.0,1.439
+capture loss 0.1%,50,A10,1.0,0.0,0.0,1.005
+capture loss 0.1%,50,A100-SXM,0.1,0.0,0.0,3.633
+capture loss 0.1%,50,A100-SXM,0.2,0.0,0.0,3.619
+capture loss 0.1%,50,A100-SXM,0.3,0.0,0.0,3.436
+capture loss 0.1%,50,A100-SXM,0.5,0.0,0.0,2.033
+capture loss 0.1%,50,A100-SXM,0.7,0.0,0.0,1.443
+capture loss 0.1%,50,A100-SXM,1.0,0.0,0.0,1.005
+capture loss 0.1%,50,H100-SXM,0.1,0.0,0.0,3.049
+capture loss 0.1%,50,H100-SXM,0.2,0.0,0.0,2.717
+capture loss 0.1%,50,H100-SXM,0.3,0.0,0.0,2.733
+capture loss 0.1%,50,H100-SXM,0.5,0.0,0.0,2.049
+capture loss 0.1%,50,H100-SXM,0.7,0.0,0.0,1.449
+capture loss 0.1%,50,H100-SXM,1.0,0.0,0.0,1.006
+capture loss 0.1%,50,RTX4090,0.1,0.0,0.0,7.43
+capture loss 0.1%,50,RTX4090,0.2,0.0,0.0,5.181
+capture loss 0.1%,50,RTX4090,0.3,0.0,0.0,3.411
+capture loss 0.1%,50,RTX4090,0.5,0.0,0.0,2.024
+capture loss 0.1%,50,RTX4090,0.7,0.0,0.0,1.441
+capture loss 0.1%,50,RTX4090,1.0,0.0,0.0,1.005
+capture loss 1%,5,A10,0.1,0.0,0.0,2.0
+capture loss 1%,5,A10,0.2,0.0,0.0,1.765
+capture loss 1%,5,A10,0.3,0.0,0.0,1.667
+capture loss 1%,5,A10,0.5,0.0,0.0,1.667
+capture loss 1%,5,A10,0.7,0.0,0.0,1.471
+capture loss 1%,5,A10,1.0,0.0,0.0,1.01
+capture loss 1%,5,A100-SXM,0.1,0.0,0.0,1.4
+capture loss 1%,5,A100-SXM,0.2,0.0,0.0,1.188
+capture loss 1%,5,A100-SXM,0.3,0.0,0.0,1.154
+capture loss 1%,5,A100-SXM,0.5,0.0,0.0,1.064
+capture loss 1%,5,A100-SXM,0.7,0.0,0.0,1.029
+capture loss 1%,5,A100-SXM,1.0,0.0,0.0,1.01
+capture loss 1%,5,H100-SXM,0.1,0.0,0.0,2.0
+capture loss 1%,5,H100-SXM,0.2,0.0,0.0,1.25
+capture loss 1%,5,H100-SXM,0.3,0.0,0.0,1.154
+capture loss 1%,5,H100-SXM,0.5,0.0,0.0,1.064
+capture loss 1%,5,H100-SXM,0.7,0.0,0.0,1.029
+capture loss 1%,5,H100-SXM,1.0,0.0,0.0,1.01
+capture loss 1%,5,RTX4090,0.1,0.0,0.0,2.0
+capture loss 1%,5,RTX4090,0.2,0.0,0.0,1.25
+capture loss 1%,5,RTX4090,0.3,0.0,0.0,1.154
+capture loss 1%,5,RTX4090,0.5,0.0,0.0,1.064
+capture loss 1%,5,RTX4090,0.7,0.0,0.0,1.029
+capture loss 1%,5,RTX4090,1.0,0.0,0.0,1.01
+capture loss 1%,50,A10,0.1,0.0,0.0,4.778
+capture loss 1%,50,A10,0.2,0.0,0.0,4.765
+capture loss 1%,50,A10,0.3,0.0,0.0,3.378
+capture loss 1%,50,A10,0.5,0.0,0.0,2.017
+capture loss 1%,50,A10,0.7,0.0,0.0,1.439
+capture loss 1%,50,A10,1.0,0.0,0.0,1.005
+capture loss 1%,50,A100-SXM,0.1,0.0,0.0,3.633
+capture loss 1%,50,A100-SXM,0.2,0.0,0.0,3.619
+capture loss 1%,50,A100-SXM,0.3,0.0,0.0,3.436
+capture loss 1%,50,A100-SXM,0.5,0.0,0.0,2.033
+capture loss 1%,50,A100-SXM,0.7,0.0,0.0,1.443
+capture loss 1%,50,A100-SXM,1.0,0.0,0.0,1.005
+capture loss 1%,50,H100-SXM,0.1,0.0,0.0,3.049
+capture loss 1%,50,H100-SXM,0.2,0.0,0.0,2.717
+capture loss 1%,50,H100-SXM,0.3,0.0,0.0,2.733
+capture loss 1%,50,H100-SXM,0.5,0.0,0.0,2.049
+capture loss 1%,50,H100-SXM,0.7,0.0,0.0,1.449
+capture loss 1%,50,H100-SXM,1.0,0.0,0.0,1.006
+capture loss 1%,50,RTX4090,0.1,0.0,0.0,7.43
+capture loss 1%,50,RTX4090,0.2,0.0,0.0,5.181
+capture loss 1%,50,RTX4090,0.3,0.0,0.0,3.411
+capture loss 1%,50,RTX4090,0.5,0.0,0.0,2.024
+capture loss 1%,50,RTX4090,0.7,0.0,0.0,1.441
+capture loss 1%,50,RTX4090,1.0,0.0,0.0,1.005

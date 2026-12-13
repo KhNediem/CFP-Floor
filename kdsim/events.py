@@ -205,7 +205,7 @@ def label_completion_times(obs):
     Bytes of reply j pass linearly between r_j and rbar_j (a valid lower bound for any interleaving)."""
     if "_C" in obs:
         return obs["_C"]
-    s, b = obs["spec_bytes"], obs["reply_bytes"]
+    s, b = obs["spec_bytes"] * (1.0 - config.COUNT_TOL), obs["reply_bytes"]   # a batch counts at 99 % of its bytes
     r, rbar = np.asarray(obs["r"]), np.asarray(obs["rbar"])
     kmax = int(np.floor(len(r) * b / s + 1e-9))
     if kmax == 0:
@@ -216,6 +216,11 @@ def label_completion_times(obs):
     C = r[j] + frac * (rbar[j] - r[j])
     obs["_C"] = C
     return C
+
+
+def batches_seen(obs, t):
+    """Labelled batches the watcher counts by time t: a batch counts once (1 - COUNT_TOL) of its bytes passed (S12)."""
+    return int(np.floor(bytes_by(obs, t) / (obs["spec_bytes"] * (1.0 - config.COUNT_TOL)) + 1e-9))
 
 
 def bytes_by(obs, t):

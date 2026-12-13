@@ -1,0 +1,17 @@
+gpu,setting,efficiency,predicted_min_headroom_pct,smallest_headroom_with_rejection_pct
+RTX4090,teacher-paced,measured,1035.74,>30
+RTX4090,student-paced,measured,1035.74,>30
+RTX4090,teacher-paced,peak,3.07,28
+RTX4090,student-paced,peak,3.07,4
+A10,teacher-paced,measured,372.8,>30
+A10,student-paced,measured,372.8,>30
+A10,teacher-paced,peak,1.17,24
+A10,student-paced,peak,1.17,2
+A100-SXM,teacher-paced,measured,259.62,>30
+A100-SXM,student-paced,measured,259.62,>30
+A100-SXM,teacher-paced,peak,0.21,24
+A100-SXM,student-paced,peak,0.21,1
+H100-SXM,teacher-paced,measured,1144.42,>30
+H100-SXM,student-paced,measured,1144.42,>30
+H100-SXM,teacher-paced,peak,0.83,28
+H100-SXM,student-paced,peak,0.83,2

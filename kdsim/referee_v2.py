@@ -9,7 +9,7 @@ exact=True (the exact variant of Proposition 2: no micro-batching, no accumulati
 
 import numpy as np
 
-from events import bytes_by, label_completion_times
+from events import batches_seen, bytes_by, label_completion_times
 
 
 def _post_label_floor(floors, exact):
@@ -33,7 +33,9 @@ def check(obs, N, floors, spec, exact=False):
     """Returns (accepted, details).  details: count_ok, Mhat, window_slack, label_slack (ms; >= 0 means satisfied)."""
     eps, d = spec.eps, spec.d_min
     u, t0 = obs["u"], obs["t0"]
-    Mhat = int(np.floor(bytes_by(obs, u) / obs["spec_bytes"] + 1e-9))
+    # labels counted up to u + 2 eps - 2 d_min: a label the tenant used passed the watcher at least 2 d_min before
+    # COMMIT did, so with timestamp errors its stamp is at most 2 eps - 2 d_min after COMMIT's (S1 finding)
+    Mhat = batches_seen(obs, u + 2 * eps - 2 * d)   # a batch counts at 99 % of its bytes (S12)
     Mhat = min(Mhat, spec.M)             # capped at the M batches of the job specification (label reuse) / max queries (fresh)
     count_ok = N <= spec.E_max * Mhat
     window_slack = (u - t0) - (N * _step_floor(floors, exact) + 2 * d - 2 * eps)

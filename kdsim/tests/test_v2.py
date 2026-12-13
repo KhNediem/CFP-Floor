@@ -47,11 +47,32 @@ def test_label_bytes_fixed():
     assert physics.label_bytes(320) == 320 * 384 * config.TOPK * config.LABEL_ENTRY_BYTES
 
 
-def test_completion_times():
+def test_completion_times(monkeypatch):
+    monkeypatch.setattr(config, "COUNT_TOL", 0.0)                  # exact count
     obs = dict(r=np.array([0.0, 10.0]), rbar=np.array([5.0, 15.0]), reply_bytes=100, spec_bytes=100)
     assert np.allclose(ev.label_completion_times(obs), [5.0, 15.0])
     obs = dict(r=np.array([0.0, 10.0]), rbar=np.array([5.0, 15.0]), reply_bytes=50, spec_bytes=100)
     assert np.allclose(ev.label_completion_times(obs), [15.0])      # compressed: one batch-worth after both
+
+
+def test_completion_times_with_tolerance():
+    """99 % rule (S12): the k-th batch counts once k * 0.99 * spec bytes passed - earlier by k % of a transfer."""
+    obs = dict(r=np.array([0.0, 10.0]), rbar=np.array([5.0, 15.0]), reply_bytes=100, spec_bytes=100)
+    assert np.allclose(ev.label_completion_times(obs), [5.0 - 0.01 * 5, 15.0 - 0.02 * 5])
+
+
+@pytest.mark.parametrize("loss", [0.001, 0.01])
+def test_capture_loss_rejects_no_honest_tenant(loss):
+    """S12: the watcher misses a fraction of the label bytes; with the 99 % rule no honest round is rejected."""
+    f, _ = floors_of()
+    rng = RNG(11)
+    for mode, M, E in (("reuse", 20, 5), ("reuse", 20, 50)):
+        spec = ev.Spec(mode=mode, M=M, E_max=E, D=1e12, label_bytes=physics.label_bytes(320))
+        for _ in range(5):
+            rd, tt = ev.run_honest(rng, spec, f, 1.0, ev.Net(None), ev.Teacher(0.2 * f.phi))
+            obs = ev.observe(rd, tt["u"], rng)
+            obs["reply_bytes"] = obs["reply_bytes"] * (1 - loss)
+            assert tt["N"] == E * M and ref.check(obs, tt["N"], f, spec)[0]
 
 
 # ------------------------------------------------------------------------------------------------ Prop. 1
@@ -86,9 +107,10 @@ def test_v1_test_rejects_honest_prefetching():
 # ------------------------------------------------------------------------------------------------ Prop. 2 / E2
 @pytest.mark.parametrize("mode", ["fresh", "reuse"])
 @pytest.mark.parametrize("tc_ratio", [0.2, 5.0])
-def test_peak_tenant_meets_exact_bound(mode, tc_ratio):
+def test_peak_tenant_meets_exact_bound(mode, tc_ratio, monkeypatch):
     """A peak-speed honest tenant (eta=1, no jitter, delays d_min) played out by the engine commits exactly at the
-    earliest time allowed by the exact variant of the test: Prop. 2 and the engine agree."""
+    earliest time allowed by the exact variant of the test: Prop. 2 and the engine agree (exact byte count)."""
+    monkeypatch.setattr(config, "COUNT_TOL", 0.0)
     f, _ = floors_of()
     rng = RNG(3)
     M, E = (25, 1) if mode == "fresh" else (8, 3)
@@ -115,8 +137,9 @@ def test_E2_boundary_and_naive_hollow(mode):
     assert not ref.check(dict(obs, u=naive_u), N, f, spec)[0]
 
 
-def test_microbatching_needs_the_safe_term():
+def test_microbatching_needs_the_safe_term(monkeypatch):
     """CE26: with micro-batching the exact variant can reject an honest tenant; the test used (phi_U) does not."""
+    monkeypatch.setattr(config, "COUNT_TOL", 0.0)                  # Prop. 2 is stated for an exact byte count
     f, _ = floors_of()
     rng = RNG(5)
     spec = ev.Spec(mode="fresh", M=10, E_max=1, D=1e12, label_bytes=physics.label_bytes(320),

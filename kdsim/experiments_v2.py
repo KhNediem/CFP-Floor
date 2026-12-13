@@ -1,4 +1,4 @@
-"""v2 experiments (see ../EXPERIMENTS.md).  Writes results/v2_*.csv and figures/fig_v2_*.pdf.
+"""v2 experiments (see EXPERIMENTS_v2.md).  Writes results/v2_*.csv and figures/fig_v2_*.pdf.
 
 E1   soundness of the v2 test on independently executed honest rounds (+ the v1 test on the same traces)  RQ1
 E1b  the same engine with one assumption violated at a time                                              RQ1

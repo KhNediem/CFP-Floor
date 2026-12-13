@@ -82,10 +82,10 @@ RTX 4090; using the datasheet 660.6 keeps the floor valid either way, at the cos
 
 ## Added after the fifth review (8 Dec 2026)
 - Clock: accelerators run at most at their rated boost clock (operator-enforced; consumer cards need a locked
-  clock limit). A tenant at peak tolerates only about 0.5-2% overclocking (smallest margin / claim in E1 at eta = 1);
+  clock limit). A tenant at peak that sets its own pace tolerates only phi_U/phi = 0.2-3.1% overclocking (S4 sweep, s4_headroom.csv);
   a tenant at its measured efficiency would need to run 1/eta = 3.6-12.4x faster to be flagged. Alternatively, a
   headroom h in P keeps soundness under overclocking up to h, at the price of a cap (1+h)/eta.
-- Byte counting: label bytes are counted once per TCP sequence number; only the trusted teacher sends labels.
+- Byte counting: label bytes are counted once per TCP sequence number; only the teacher sends labels; it is trusted for their size, not for its computation.
   The simulator models no retransmissions, so results are unaffected.
 - Peak-tolerance numbers: min over E1 rows with eta = 1 of v2_min_slack_steps / mean_claim:
   A100 0.53%, H100 0.84%, A10 1.49%, RTX 4090 1.96%.

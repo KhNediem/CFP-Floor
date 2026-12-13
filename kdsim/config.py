@@ -63,6 +63,8 @@ QUICK = dict(N_ROUNDS=2000, N_CAL=20000)
 # =====================================================================================================
 # v2 model (letter Sections II-III, methodology note v5).  Tags as above.
 # =====================================================================================================
+COUNT_TOL = 0.01         # a labelled batch counts once (1 - COUNT_TOL) of its bytes passed the watcher:
+                         # a capture loss of up to 1 % rejects no honest tenant (S12)                    [design]
 EPS_MS = 0.01            # bound on one watcher timestamp error, uniform in [-EPS, EPS]   [assumed: hardware timestamping]
 D_MIN_MS = 0.0           # hard lower bound on a one-way delay watcher <-> machine; 0 is always safe  [design]
 LINK_BPS = 10e9 / 8      # bytes/s on the teacher -> tenant link at the site                          [assumed]

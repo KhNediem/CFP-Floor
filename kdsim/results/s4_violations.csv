@@ -1,0 +1,233 @@
+gpu,setting,efficiency,eta,party,violation,assumption,speedup,predicted,rejection_rate_no_jitter,predicted_threshold,rejection_rate
+RTX4090,teacher-paced,measured,0.088,tenant,none (control),,1.0,not rejected,0.0,s > 11.357,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 11.357,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 11.357,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 11.357,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 11.357,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 11.357,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 11.357,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 91.2%,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 91.2%,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 91.2%,0.0
+RTX4090,teacher-paced,measured,0.088,tenant,"padding removal, 75% of tokens",A3,4.0,not rejected,0.0,p > 91.2%,0.0
+RTX4090,teacher-paced,measured,0.088,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+RTX4090,teacher-paced,measured,0.088,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+RTX4090,teacher-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.031,0.0
+RTX4090,teacher-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected only if waits do not absorb it,1.0,s > 1.031,1.0
+RTX4090,teacher-paced,peak,1.0,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 1.031,0.0
+RTX4090,teacher-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected only if waits do not absorb it,0.0,s > 1.031,0.0
+RTX4090,teacher-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected only if waits do not absorb it,0.0,s > 1.031,0.0
+RTX4090,teacher-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected only if waits do not absorb it,0.0,s > 1.031,0.0
+RTX4090,teacher-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected only if waits do not absorb it,1.0,s > 1.031,1.0
+RTX4090,teacher-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected only if waits do not absorb it,0.0,p > 3.0%,0.0
+RTX4090,teacher-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected only if waits do not absorb it,1.0,p > 3.0%,1.0
+RTX4090,teacher-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected only if waits do not absorb it,1.0,p > 3.0%,1.0
+RTX4090,teacher-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected only if waits do not absorb it,1.0,p > 3.0%,1.0
+RTX4090,teacher-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+RTX4090,teacher-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+RTX4090,student-paced,measured,0.088,tenant,none (control),,1.0,not rejected,0.0,s > 11.357,0.0
+RTX4090,student-paced,measured,0.088,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 11.357,0.0
+RTX4090,student-paced,measured,0.088,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 11.357,0.0
+RTX4090,student-paced,measured,0.088,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 11.357,0.0
+RTX4090,student-paced,measured,0.088,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 11.357,0.0
+RTX4090,student-paced,measured,0.088,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 11.357,0.0
+RTX4090,student-paced,measured,0.088,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 11.357,0.0
+RTX4090,student-paced,measured,0.088,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 91.2%,0.0
+RTX4090,student-paced,measured,0.088,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 91.2%,0.0
+RTX4090,student-paced,measured,0.088,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 91.2%,0.0
+RTX4090,student-paced,measured,0.088,tenant,"padding removal, 75% of tokens",A3,4.0,not rejected,0.0,p > 91.2%,0.0
+RTX4090,student-paced,measured,0.088,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+RTX4090,student-paced,measured,0.088,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+RTX4090,student-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.031,0.0
+RTX4090,student-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected,1.0,s > 1.031,1.0
+RTX4090,student-paced,peak,1.0,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 1.031,0.0
+RTX4090,student-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected,1.0,s > 1.031,1.0
+RTX4090,student-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected,1.0,s > 1.031,1.0
+RTX4090,student-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected,1.0,s > 1.031,1.0
+RTX4090,student-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected,1.0,s > 1.031,1.0
+RTX4090,student-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected,1.0,p > 3.0%,1.0
+RTX4090,student-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected,1.0,p > 3.0%,1.0
+RTX4090,student-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected,1.0,p > 3.0%,1.0
+RTX4090,student-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected,1.0,p > 3.0%,1.0
+RTX4090,student-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+RTX4090,student-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A10,teacher-paced,measured,0.2115,tenant,none (control),,1.0,not rejected,0.0,s > 4.728,0.0
+A10,teacher-paced,measured,0.2115,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 4.728,0.0
+A10,teacher-paced,measured,0.2115,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 4.728,0.0
+A10,teacher-paced,measured,0.2115,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 4.728,0.0
+A10,teacher-paced,measured,0.2115,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 4.728,0.0
+A10,teacher-paced,measured,0.2115,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 4.728,0.0
+A10,teacher-paced,measured,0.2115,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 4.728,0.0
+A10,teacher-paced,measured,0.2115,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 78.8%,0.0
+A10,teacher-paced,measured,0.2115,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 78.8%,0.0
+A10,teacher-paced,measured,0.2115,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 78.8%,0.0
+A10,teacher-paced,measured,0.2115,tenant,"padding removal, 75% of tokens",A3,4.0,not rejected,0.0,p > 78.8%,0.0
+A10,teacher-paced,measured,0.2115,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+A10,teacher-paced,measured,0.2115,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A10,teacher-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.012,0.0
+A10,teacher-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected only if waits do not absorb it,1.0,s > 1.012,1.0
+A10,teacher-paced,peak,1.0,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 1.012,0.0
+A10,teacher-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected only if waits do not absorb it,0.0,s > 1.012,0.0
+A10,teacher-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected only if waits do not absorb it,0.0,s > 1.012,0.0
+A10,teacher-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected only if waits do not absorb it,1.0,s > 1.012,0.995
+A10,teacher-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected only if waits do not absorb it,1.0,s > 1.012,1.0
+A10,teacher-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected only if waits do not absorb it,0.0,p > 1.2%,0.0
+A10,teacher-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected only if waits do not absorb it,1.0,p > 1.2%,1.0
+A10,teacher-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected only if waits do not absorb it,1.0,p > 1.2%,1.0
+A10,teacher-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected only if waits do not absorb it,1.0,p > 1.2%,1.0
+A10,teacher-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A10,teacher-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A10,student-paced,measured,0.2115,tenant,none (control),,1.0,not rejected,0.0,s > 4.728,0.0
+A10,student-paced,measured,0.2115,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 4.728,0.0
+A10,student-paced,measured,0.2115,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 4.728,0.0
+A10,student-paced,measured,0.2115,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 4.728,0.0
+A10,student-paced,measured,0.2115,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 4.728,0.0
+A10,student-paced,measured,0.2115,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 4.728,0.0
+A10,student-paced,measured,0.2115,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 4.728,0.0
+A10,student-paced,measured,0.2115,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 78.8%,0.0
+A10,student-paced,measured,0.2115,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 78.8%,0.0
+A10,student-paced,measured,0.2115,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 78.8%,0.0
+A10,student-paced,measured,0.2115,tenant,"padding removal, 75% of tokens",A3,4.0,not rejected,0.0,p > 78.8%,0.0
+A10,student-paced,measured,0.2115,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+A10,student-paced,measured,0.2115,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A10,student-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.012,0.0
+A10,student-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected,1.0,s > 1.012,1.0
+A10,student-paced,peak,1.0,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 1.012,0.0
+A10,student-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected,1.0,s > 1.012,1.0
+A10,student-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected,1.0,s > 1.012,1.0
+A10,student-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected,1.0,s > 1.012,1.0
+A10,student-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected,1.0,s > 1.012,1.0
+A10,student-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected,1.0,p > 1.2%,1.0
+A10,student-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected,1.0,p > 1.2%,1.0
+A10,student-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected,1.0,p > 1.2%,1.0
+A10,student-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected,1.0,p > 1.2%,1.0
+A10,student-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+A10,student-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,none (control),,1.0,not rejected,0.0,s > 3.596,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 3.596,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 3.596,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 3.596,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 3.596,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 3.596,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 3.596,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 72.2%,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 72.2%,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 72.2%,0.0
+A100-SXM,teacher-paced,measured,0.2781,tenant,"padding removal, 75% of tokens",A3,4.0,rejected only if waits do not absorb it,0.0,p > 72.2%,0.0
+A100-SXM,teacher-paced,measured,0.2781,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A100-SXM,teacher-paced,measured,0.2781,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A100-SXM,teacher-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.002,0.0
+A100-SXM,teacher-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected only if waits do not absorb it,1.0,s > 1.002,1.0
+A100-SXM,teacher-paced,peak,1.0,tenant,overclock +1%,A1,1.01,rejected only if waits do not absorb it,0.0,s > 1.002,0.0
+A100-SXM,teacher-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected only if waits do not absorb it,0.0,s > 1.002,0.0
+A100-SXM,teacher-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected only if waits do not absorb it,0.0,s > 1.002,0.0
+A100-SXM,teacher-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected only if waits do not absorb it,1.0,s > 1.002,1.0
+A100-SXM,teacher-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected only if waits do not absorb it,1.0,s > 1.002,1.0
+A100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected only if waits do not absorb it,0.0,p > 0.2%,0.0
+A100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected only if waits do not absorb it,1.0,p > 0.2%,1.0
+A100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected only if waits do not absorb it,1.0,p > 0.2%,1.0
+A100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected only if waits do not absorb it,1.0,p > 0.2%,1.0
+A100-SXM,teacher-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A100-SXM,teacher-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A100-SXM,student-paced,measured,0.2781,tenant,none (control),,1.0,not rejected,0.0,s > 3.596,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 3.596,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 3.596,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 3.596,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 3.596,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 3.596,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 3.596,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 72.2%,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 72.2%,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 72.2%,0.0
+A100-SXM,student-paced,measured,0.2781,tenant,"padding removal, 75% of tokens",A3,4.0,rejected,1.0,p > 72.2%,1.0
+A100-SXM,student-paced,measured,0.2781,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+A100-SXM,student-paced,measured,0.2781,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+A100-SXM,student-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.002,0.0
+A100-SXM,student-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected,1.0,s > 1.002,1.0
+A100-SXM,student-paced,peak,1.0,tenant,overclock +1%,A1,1.01,rejected,1.0,s > 1.002,1.0
+A100-SXM,student-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected,1.0,s > 1.002,1.0
+A100-SXM,student-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected,1.0,s > 1.002,1.0
+A100-SXM,student-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected,1.0,s > 1.002,1.0
+A100-SXM,student-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected,1.0,s > 1.002,1.0
+A100-SXM,student-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected,1.0,p > 0.2%,1.0
+A100-SXM,student-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected,1.0,p > 0.2%,1.0
+A100-SXM,student-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected,1.0,p > 0.2%,1.0
+A100-SXM,student-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected,1.0,p > 0.2%,1.0
+A100-SXM,student-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+A100-SXM,student-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,none (control),,1.0,not rejected,0.0,s > 12.444,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 12.444,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 12.444,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 12.444,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 12.444,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 12.444,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 12.444,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,teacher-paced,measured,0.0804,tenant,"padding removal, 75% of tokens",A3,4.0,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,teacher-paced,measured,0.0804,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+H100-SXM,teacher-paced,measured,0.0804,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+H100-SXM,teacher-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.008,0.0
+H100-SXM,teacher-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected only if waits do not absorb it,1.0,s > 1.008,1.0
+H100-SXM,teacher-paced,peak,1.0,tenant,overclock +1%,A1,1.01,rejected only if waits do not absorb it,0.0,s > 1.008,0.0
+H100-SXM,teacher-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected only if waits do not absorb it,0.0,s > 1.008,0.0
+H100-SXM,teacher-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected only if waits do not absorb it,0.0,s > 1.008,0.0
+H100-SXM,teacher-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected only if waits do not absorb it,0.0,s > 1.008,0.0
+H100-SXM,teacher-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected only if waits do not absorb it,1.0,s > 1.008,1.0
+H100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected only if waits do not absorb it,0.0,p > 0.8%,0.0
+H100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected only if waits do not absorb it,1.0,p > 0.8%,1.0
+H100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected only if waits do not absorb it,1.0,p > 0.8%,1.0
+H100-SXM,teacher-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected only if waits do not absorb it,1.0,p > 0.8%,1.0
+H100-SXM,teacher-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+H100-SXM,teacher-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+H100-SXM,student-paced,measured,0.0804,tenant,none (control),,1.0,not rejected,0.0,s > 12.444,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,not rejected,0.0,s > 12.444,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,overclock +1%,A1,1.01,not rejected,0.0,s > 12.444,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,overclock +5%,A1,1.05,not rejected,0.0,s > 12.444,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,overclock +10%,A1,1.1,not rejected,0.0,s > 12.444,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,overclock +25%,A1,1.25,not rejected,0.0,s > 12.444,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,2:4 structured sparsity,A2,2.0,not rejected,0.0,s > 12.444,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,"padding removal, 10% of tokens",A3,1.111,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,"padding removal, 30% of tokens",A3,1.429,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,"padding removal, 50% of tokens",A3,2.0,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,student-paced,measured,0.0804,tenant,"padding removal, 75% of tokens",A3,4.0,not rejected,0.0,p > 92.0%,0.0
+H100-SXM,student-paced,measured,0.0804,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+H100-SXM,student-paced,measured,0.0804,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+H100-SXM,student-paced,peak,1.0,tenant,none (control),,1.0,not rejected,0.0,s > 1.008,0.0
+H100-SXM,student-paced,peak,1.0,tenant,frozen layers / LoRA (4 of 6 FLOPs),"A2, A3",1.5,rejected,1.0,s > 1.008,1.0
+H100-SXM,student-paced,peak,1.0,tenant,overclock +1%,A1,1.01,rejected,1.0,s > 1.008,0.0
+H100-SXM,student-paced,peak,1.0,tenant,overclock +5%,A1,1.05,rejected,1.0,s > 1.008,1.0
+H100-SXM,student-paced,peak,1.0,tenant,overclock +10%,A1,1.1,rejected,1.0,s > 1.008,1.0
+H100-SXM,student-paced,peak,1.0,tenant,overclock +25%,A1,1.25,rejected,1.0,s > 1.008,1.0
+H100-SXM,student-paced,peak,1.0,tenant,2:4 structured sparsity,A2,2.0,rejected,1.0,s > 1.008,1.0
+H100-SXM,student-paced,peak,1.0,tenant,"padding removal, 10% of tokens",A3,1.111,rejected,1.0,p > 0.8%,1.0
+H100-SXM,student-paced,peak,1.0,tenant,"padding removal, 30% of tokens",A3,1.429,rejected,1.0,p > 0.8%,1.0
+H100-SXM,student-paced,peak,1.0,tenant,"padding removal, 50% of tokens",A3,2.0,rejected,1.0,p > 0.8%,1.0
+H100-SXM,student-paced,peak,1.0,tenant,"padding removal, 75% of tokens",A3,4.0,rejected,1.0,p > 0.8%,1.0
+H100-SXM,student-paced,peak,1.0,teacher,labels compressed to 90% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (0% of rounds),,rounds where prediction holds: 100%,0.0
+H100-SXM,student-paced,peak,1.0,teacher,labels compressed to 50% of the specified size,A5,1.0,rejected iff N > E_max x batches counted by COMMIT (100% of rounds),,rounds where prediction holds: 100%,1.0
+RTX4090,"teacher on an H100, 8B, BF16",,,teacher,none (control),-,,exactly 0 flagged,,rounds where flags match exactly: 50/50,0.0
+RTX4090,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (10% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.095
+RTX4090,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (30% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.308
+RTX4090,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (50% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.505
+RTX4090,"teacher on an H100, 8B, BF16",,,teacher,teacher faster than its floor (0.5 floor),A4,,every reply flagged,,rounds where flags match exactly: 50/50,1.0
+RTX4090,"teacher on an H100, 8B, BF16",,,teacher,cheaper teacher delaying replies to the floor,A4,,none flagged (undetectable),,rounds where flags match exactly: 50/50,0.0
+A10,"teacher on an H100, 8B, BF16",,,teacher,none (control),-,,exactly 0 flagged,,rounds where flags match exactly: 50/50,0.0
+A10,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (10% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.111
+A10,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (30% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.311
+A10,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (50% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.51
+A10,"teacher on an H100, 8B, BF16",,,teacher,teacher faster than its floor (0.5 floor),A4,,every reply flagged,,rounds where flags match exactly: 50/50,1.0
+A10,"teacher on an H100, 8B, BF16",,,teacher,cheaper teacher delaying replies to the floor,A4,,none flagged (undetectable),,rounds where flags match exactly: 50/50,0.0
+A100-SXM,"teacher on an H100, 8B, BF16",,,teacher,none (control),-,,exactly 0 flagged,,rounds where flags match exactly: 50/50,0.0
+A100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (10% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.07
+A100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (30% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.289
+A100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (50% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.52
+A100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher faster than its floor (0.5 floor),A4,,every reply flagged,,rounds where flags match exactly: 50/50,1.0
+A100-SXM,"teacher on an H100, 8B, BF16",,,teacher,cheaper teacher delaying replies to the floor,A4,,none flagged (undetectable),,rounds where flags match exactly: 50/50,0.0
+H100-SXM,"teacher on an H100, 8B, BF16",,,teacher,none (control),-,,exactly 0 flagged,,rounds where flags match exactly: 50/50,0.0
+H100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (10% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.085
+H100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (30% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.306
+H100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher cache (50% of replies),A4,,exactly the cached replies flagged,,rounds where flags match exactly: 50/50,0.479
+H100-SXM,"teacher on an H100, 8B, BF16",,,teacher,teacher faster than its floor (0.5 floor),A4,,every reply flagged,,rounds where flags match exactly: 50/50,1.0
+H100-SXM,"teacher on an H100, 8B, BF16",,,teacher,cheaper teacher delaying replies to the floor,A4,,none flagged (undetectable),,rounds where flags match exactly: 50/50,0.0

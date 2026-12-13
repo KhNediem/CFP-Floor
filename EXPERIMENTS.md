@@ -103,3 +103,43 @@ Proposition 1 (full B x L tokens per step, every weight trained, synchronous ste
    result file is byte-identical after the change (re-run and compared).
 8. Fifth (fresh) review: no code change. Paper text adds the clock assumption (with the overclock tolerance above,
    computed from v2_e1_soundness.csv), counting label bytes once per TCP sequence number, and the payment framing.
+9. Independent checks (12-13 Dec, co-author request S1, S3, S6): eight steps written separately from the simulator,
+   summarised in PROOFS.md, section "Independent checks". They found one error, in the label count of the test
+   (labels were counted only up to COMMIT; now up to u + 2 eps - 2 d_min, as in Proposition 1); every result file
+   of the paper is byte-identical after the fix. Run from kdsim/ (2 workers):
+       python -m pytest -q tests/
+       python s1_step2_monotone.py 100000 20261212 2
+       python s1_step3_closedform.py 2
+       python s1_step5_sound_tight.py 200000 2
+       python s1_step6_streaming.py 100000 2
+       (its output is stored gzipped in two halves, results/s1_step6_streaming_part1/2.csv.gz, to stay under
+       file-size limits; concatenate them, dropping the second header, to get s1_step6_streaming.csv)
+       python s1_step7_strategies.py 100000 2
+       python s1_step8_rational.py 100000 2
+10. S2 three-way ablation (13 Dec, Phase 3): s2_ablation.py judges each hollow trace by counting all labels, counting
+   labels before COMMIT, timing only and the deployed test, on the same seeds as E4/E4T (it reproduces v2_e4_cap.csv
+   at D/T = 0.1, 0.5, 1). Fig. 3 of the paper (plot_fig_ablation.py) replaces the former Figs. 3 and 4; the former
+   Fig. 3 moves to the supplementary. Run from kdsim/:  python s2_ablation.py 30 2 && python plot_fig_ablation.py
+11. P2 observation ladder (13 Dec, Phase 3): p2_ladder.py re-runs the S2 rounds with the watcher seeing L1 (START,
+   COMMIT, label bytes), L2 (plus reply times rounded down to 1 ms ... 1 s) and L3 (full record). Run from kdsim/:
+   python p2_ladder.py 30 2
+12. P4 sound coarsening (13 Dec, Phase 3): p4_coarsening.py rounds START and label times down, COMMIT and the
+   label count up, re-checks soundness on the step-5 random cases and measures the cost in the S2 setting.
+   Run from kdsim/:  python p4_coarsening.py 25000 2
+13. S4 violation table (13 Dec, Phase 4): s4_violations.py breaks one assumption at a time (LoRA, overclock,
+   sparsity, padding removal, label compression, teacher cache, fast or cheaper teacher) with predicted thresholds,
+   plus a clock-headroom sweep. Run from kdsim/:  python s4_violations.py 200 2   (about 2.5 min)
+14. S12 transport robustness (13 Dec, Phase 4): s12_transport.py scales the label bytes the watcher sees (TCP with and
+   without deduplication, TLS, capture loss, QUIC). Two findings changed the test and the paper: (1) a batch now
+   counts at 99 % of its bytes (config.COUNT_TOL = 0.01, events.batches_seen and label_completion_times), so a
+   capture loss of up to 1 % rejects no honest tenant; (2) labels are counted over TCP only (QUIC: teacher-side
+   reply counts). All experiments and checks were re-run with the 99 % rule: v2_e4_cap, v2_e1b, v2_e4_teacher_sens
+   and v2_regime_map are byte-identical; Table I margins, E3 fresh-mode points and the S4 headroom of teacher-paced
+   tenants moved slightly (see PROOFS.md, S12). Run from kdsim/:  python run_v2.py && python s12_transport.py 30 2
+15. S5 fixed-margin curve (13 Dec, Phase 4): s5_margin.py, illustration of a margin test N <= c eta_b (u - t0)/phi
+   against two populations of honest efficiencies. Run from kdsim/ after s2_ablation.py:  python s5_margin.py 2000 2
+16. S9 modelling sensitivity (13 Dec, Phase 4): s9_sensitivity.py, output layer of 128k words (floor omits or counts
+   it, three efficiencies of that layer), sequence length, batch size, student size. Run from kdsim/ after
+   s2_ablation.py:  python s9_sensitivity.py 10 2
+17. S10 network and timestamp sensitivity (13 Dec, Phase 4): s10_network.py, path x d_min x teacher load x eps grid,
+   and a skew beyond eps. Run from kdsim/:  python s10_network.py 20 2

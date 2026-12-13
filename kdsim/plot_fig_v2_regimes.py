@@ -1,4 +1,4 @@
-"""Redraws Fig. 3 (fig_v2_regimes.pdf/png): over-claim factor k vs. teacher reply time for an A100 tenant,
+"""Redraws the supplementary teacher-regime figure, formerly Fig. 3 of the paper (fig_v2_regimes.pdf/png): over-claim factor k vs. teacher reply time for an A100 tenant,
 theory (lines) and simulation (markers), with ticks marking the 64 teacher/student/GPU setups of the regime map.
 Reads results/v2_e3_regimes.csv (experiment E3a) and results/v2_regime_map.csv; no simulation, no dataset.
 Usage:  python plot_fig_v2_regimes.py      (run from the kdsim folder; writes to figures/)"""

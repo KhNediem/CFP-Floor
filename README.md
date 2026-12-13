@@ -1,9 +1,9 @@
-# FLOOR: Passive Bounds on Claimed Work in Federated Distillation over O-RAN
+# Passive Timing Bounds on Claimed Training Work in Federated Distillation at AI-RAN Edge Sites
 
 Simulation code for the letter (repository: https://github.com/KhNediem/CFP-Floor)
 
-> N. Khalfallah, R. Boussada, L. Nasraoui, and M. Guizani, "FLOOR: Passive Bounds on Claimed Work in Federated
-> Distillation over O-RAN," submitted to *IEEE Networking Letters*, 2026.
+> N. Khalfallah, R. Boussada, L. Nasraoui, and M. Guizani, "Passive Timing Bounds on Claimed Training Work in
+> Federated Distillation at AI-RAN Edge Sites," submitted to *IEEE Networking Letters*, 2026.
 
 FLOOR lets an O-RAN operator bound the training work that tenants claim in federated distillation, using only
 passive network metadata: when a round starts and commits, and how many bytes of soft labels each tenant receives.
@@ -25,11 +25,13 @@ kdsim/
   theory_v2.py           closed-form advantages (Sec. III-D)
   experiments_v2.py      all experiments; run_v2.py is the entry point
   data.py, noise.py, sim.py   loaders for the measured datasets and delay paths
-  plot_fig_v2_regimes.py redraws Fig. 3 from results/v2_e3_regimes.csv and v2_regime_map.csv
-  plot_fig_gain.py       draws Fig. 4 from results/v2_e4_cap.csv
-  tests/test_v2.py       25 unit tests (no dataset needed)
+  s2_ablation.py         counting, timing and both on the same rounds (S2, Fig. 3)
+  plot_fig_ablation.py   draws Fig. 3 from results/s2_ablation*.csv
+  plot_fig_v2_regimes.py draws the teacher-regime figure of the supplementary (formerly Fig. 3)
+  plot_fig_gain.py       draws the former Fig. 4 from results/v2_e4_cap.csv (superseded by Fig. 3)
+  tests/test_v2.py       28 unit tests (no dataset needed)
   results/               the CSV files behind every number of the letter
-  figures/               Figs. 3 and 4
+  figures/               Fig. 3 and the supplementary figure
 datasets/                measured inputs (not redistributed; see DATA.md)
 ```
 
@@ -39,9 +41,9 @@ datasets/                measured inputs (not redistributed; see DATA.md)
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cd kdsim
-python -m pytest -q tests/test_v2.py                    # 25 tests, no data needed
-python plot_fig_v2_regimes.py                           # redraw Fig. 3 from the shipped results
-python plot_fig_gain.py                                 # redraw Fig. 4 from the shipped results
+python -m pytest -q tests/test_v2.py                    # 28 tests, no data needed
+python plot_fig_ablation.py                             # redraw Fig. 3 from the shipped results
+python plot_fig_v2_regimes.py                           # redraw the supplementary teacher-regime figure
 ```
 
 To re-run the experiments, first get the datasets (see [`DATA.md`](DATA.md)), then:
@@ -61,11 +63,12 @@ files in `results/` byte for byte.
 | Letter | Experiment | Result file |
 |---|---|---|
 | Table I: rounds, alarms, margins | `e1` | `results/v2_e1_soundness.csv` |
-| Fig. 4 and Sec. IV: advantage k vs deadline | `e4` | `results/v2_e4_cap.csv` |
+| Fig. 3 and Sec. IV: counting, timing and both | `s2_ablation.py` | `results/s2_ablation.csv`, `results/s2_ablation_summary.csv` |
+| Advantage k vs deadline (same seeds as Fig. 3) | `e4` | `results/v2_e4_cap.csv` |
 | Worst-case soundness (5,760 rounds) | `e1w` | `results/v2_e1_worst.csv` |
 | Broken assumptions | `e1b` | `results/v2_e1b_violations.csv` |
-| Fig. 3 (over-claim vs teacher reply time) | `e3` | `results/v2_e3_regimes.csv` |
-| Teacher/student pairs where timing helps (ticks in Fig. 3) | `map` | `results/v2_regime_map.csv` |
+| Supplementary: over-claim vs teacher reply time | `e3` | `results/v2_e3_regimes.csv` |
+| Teacher/student pairs where timing helps (ticks in that figure) | `map` | `results/v2_regime_map.csv` |
 | H100 with a faster teacher | `e4t` | `results/v2_e4_teacher_sens.csv` |
 
 [`EXPERIMENTS.md`](EXPERIMENTS.md) describes the design of each experiment and the history of the audits.
