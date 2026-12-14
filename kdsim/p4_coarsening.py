@@ -29,7 +29,7 @@ import config
 import referee_v2 as ref
 import s1_step5_sound_tight as s5
 
-DELTAS = (1.0, 10.0, 100.0, 1000.0)   # ms
+DELTAS = (1.0, 10.0, 100.0, 1000.0, 10000.0)   # ms
 
 
 def coarsen(obs, delta):

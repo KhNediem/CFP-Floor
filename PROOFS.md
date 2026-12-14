@@ -34,7 +34,7 @@ The deployed test accepts a claim of `N` steps iff
 The stricter test of Proposition 2 replaces the step floor `φ` by `φ + φ^U`
 in (2) and (3), and `φ^U` by `φ^BU` in (3).
 
-## Assumptions (Section II of the paper)
+## Assumptions (Section III of the paper)
 
 The paper's assumptions (A1)–(A8), with what each gives the proofs:
 
@@ -205,7 +205,7 @@ check below, 1.6 steps at most (A10, `D/T = 0.2`); Fig. 3 of the paper shows the
 
 ![Over-claim factor of a tenant doing no work against the teacher round trip over the student step floor, τ/φ, for an A100 tenant, without and with label reuse (lines: theory; markers: simulation). Ticks: 64 real teacher/student/GPU setups.](kdsim/figures/fig_v2_regimes.png){width=62%}
 
-Simulation and the analysis of Section III-D agree within 5% across 66 points, and no accepted
+Simulation and the analysis of Section IV-D agree within 5% across 66 points, and no accepted
 claim of a tenant doing no work exceeds `min{E·M̂, D/φ}`. Without label reuse, such a tenant
 gains `1/η` = 3.6 while the teacher answers faster than one step floor, whereas counting alone
 lets the gain grow as `D/τ`. With label reuse and a fast teacher, the count cap limits the gain
@@ -213,7 +213,7 @@ to 2×. Over 64 combinations of an 8B or 70B teacher, students of 0.18B to 3.2B 
 the four GPUs, the teacher answers faster than one student step in only 3 at its measured
 efficiency and in at most 14 at its floor (`results/v2_regime_map.csv`).
 
-## Counting, timing and both (Fig. 3 of the paper)
+## Counting, timing and both (Fig. 3 of the paper shows `D/T` = 0.1)
 
 `kdsim/s2_ablation.py` judges the trace of a tenant doing no work by four tests on the same
 rounds as the paper's simulator: counting all labels of the round (no timestamps), counting the
@@ -283,7 +283,7 @@ steps (`results/s4_headroom.csv`): at peak, a tenant that sets its own pace is r
   flagged, in every round (50 rounds per GPU; 7 to 11%, 29 to 31%, 48 to 52% of replies).
 - Teacher faster than its floor (half the floor): every reply flagged.
 - Cheaper teacher that delays its replies to the floor of the declared one: never flagged, as
-  stated in Section III; timing cannot detect it.
+  stated in Section IV; timing cannot detect it.
 
 ## Modelling sensitivity
 
@@ -329,7 +329,7 @@ and `k` approaches `1/η` (RTX 4090 10.2, H100 9.5). The paper's 3.0–7.4× is 
 
 `kdsim/s5_margin.py` compares our test with a simpler one that skips the physical floor and
 accepts any claim up to a margin `c` over what a tenant at the benchmark efficiency `η_b` of
-Table I would compute in the round: `N ≤ c·η_b·(u − t0)/φ`, with the same count (`c = 1/η_b`
+Table III would compute in the round: `N ≤ c·η_b·(u − t0)/φ`, with the same count (`c = 1/η_b`
 gives our window check). False alarms are measured on 2,000 honest rounds per GPU from two
 populations of honest tenants, whose efficiency is log-uniform within a factor 2 of the
 benchmark ("narrow") or from half the benchmark up to the peak ("wide"); the over-claim of a
@@ -383,7 +383,7 @@ and count bounds.
 
 Skews up to 1 ms, 100 times `ε`, change nothing. A skew in the tenant's favour never adds more
 than the analytic bound. A skew of 100 ms against an honest tenant at peak rejects it on the
-GPUs with short steps (`φ` ≈ 30 ms), whose margins of Table I are 0.33 to 0.69 steps; on the
+GPUs with short steps (`φ` ≈ 30 ms), whose margins of Table III are 0.33 to 0.69 steps; on the
 A10 and A100, the honest tenant waits for labels in this setting and keeps enough slack.
 
 ## Transport and byte counting
@@ -417,7 +417,7 @@ asks for 99% of each batch, not 99% overall. A watcher that cannot guarantee thi
 the exact count, or report the batch as incomplete.
 Since `M` < 100, the rule never adds a batch to an exact count; it only moves `Ĉ_k` earlier by
 at most `k`% of one label transfer. All checks of this supplement were re-run with it: the
-results are unchanged except for the margins of Table I (up to +0.1 steps), 17 points of the
+results are unchanged except for the margins of Table III (up to +0.1 steps), 17 points of the
 teacher-regime figure without label reuse (up to +1%, still within 5% of theory), three
 clock-headroom thresholds of tenants that wait for labels (+1 to +4%), and one cell of P4
 (+0.05). The paper's Fig. 3 numbers are byte-identical.
@@ -432,33 +432,42 @@ sizes and not colluding with tenants) would report the replies it sends.
 
 ## What each party sees
 
-Who can see what in one round, from Section II of the paper. "Own" means only the traffic or
-data that party sends or receives itself; "derived" means computed from what it records.
+Who can see what in one round, from Section III of the paper (Table II there). Tenants query the
+teacher with batches of a public transfer set, selected by the round's seed, so their private data
+never leave them. START and COMMIT are encrypted (TLS); the watcher marks them by their flow but
+cannot read them, so it does not see the claim or the model hash in COMMIT. "Own" means only the
+traffic or data that party sends or receives itself.
 
-| Party | Timestamps | Packet sizes | Flows | Label counts | Content | Model hash |
-|---|---|---|---|---|---|---|
-| Site switch (watcher) | all packets of the site; START and COMMIT marked | all | all, attributed to tenants by address | derived from label bytes, once per TCP sequence number | no | no |
-| FL server | own messages (START sent, COMMIT received) | own | own (server and tenants) | no | yes: global model, seed, claimed steps `N_i`, uploaded models | yes (in COMMIT) |
-| Teacher host | own requests and replies | own | own (teacher and tenants) | yes (it produces the labels) | yes: the tenants' batches and their soft labels | no |
+| Party | Times | Sizes | Flows | Label bytes | Claim | Hash | Requests | Weights |
+|---|---|---|---|---|---|---|---|---|
+| Watcher (switch) | all | all | all | yes | no | no | no | no |
+| xApp | per tenant | no | no | yes | yes | no | no | no |
+| FL server | own | own | own | no | yes | yes | no | yes |
+| Teacher host | own | own | own | yes | no | no | public | no |
+
+Watcher: all packets of the site, attributed to tenants by address, START and COMMIT marked;
+label bytes counted once per TCP sequence number; the model hash travels in the encrypted COMMIT.
+xApp: per tenant, START, COMMIT and label reply times and label bytes from the watcher, the claim
+from the FL server. FL server: the global model and the uploaded copies. Teacher host: it produces
+the labels and sees only the public transfer-set batches it is sent.
 
 **The records carry no information about the data's content.** By (A3), every step processes a
 full, padded batch of `B·L` tokens, and by (A5) every label reply has the size fixed by the job
 specification. The START, COMMIT and label times and the label bytes therefore depend only on
 the job specification (known to the operator), the network and the tenant's efficiency, never
-on what its data contain. Beyond the work done, which the test exists to bound, they reveal the
-efficiency of the tenant's GPUs and when it is active. Any rounding of these records in the
-tenant's favour keeps the test sound ("Rounding the watcher's records" below), which leaves room for coarser records or
-one-sided noise.
+on what its data contain. Beyond the work done, which the test exists to bound, they reveal when
+the tenant is active, how many labels it fetched, and the efficiency of its GPUs; "What an observer
+learns about efficiency" below measures the last. Any rounding of these records in the tenant's
+favour keeps the test sound ("Rounding the watcher's records" below). This is reduced exposure by
+design, not a formal privacy guarantee.
 
-The Near-RT RIC xApp that runs the test receives only what it needs from the watcher, per
-tenant: START and COMMIT times, label reply times and label bytes; the FL server sends it the
-claim `N_i` and the job specification. "What the watcher must record" below shows that START, COMMIT and the label
-bytes alone already give most of the bound. The teacher host already sees the content of every
-tenant's batches by design; the test adds no party that sees content or models.
+The xApp that runs the test receives only what it needs: per tenant, START and COMMIT times, label
+reply times and label bytes from the watcher; the claim `N_i` and the job specification from the FL
+server. The test adds no party that sees data, labels or models.
 
 ## What the watcher must record
 
-`kdsim/p2_ladder.py` re-runs all rounds of Fig. 3 (label reuse, `E_max` = 5 and 50, teacher measured
+`kdsim/p2_ladder.py` re-runs all rounds of the grid above (label reuse, `E_max` = 5 and 50, teacher measured
 and at 60% of BF16 peak, 30 rounds per cell, 2,880 rounds) with three watcher levels. L1 keeps START, COMMIT and the label bytes received
 by COMMIT, so the test keeps the count and the window (eq. 2) but loses the per-batch label check
 (eq. 3). L2 adds the arrival time of each label reply, rounded down to `δ`; rounding earlier only
@@ -486,29 +495,62 @@ when labels gate every step (no reuse) and for the strategies of Step 7 below.
 and every label reply time rounded down, COMMIT rounded up, and the count of labelled batches
 rounded up to a whole batch (then capped at `M`). Every rounding goes the tenant's way, so the
 test stays sound; the price is a larger over-claim. This is a reduction of granularity, not a
-privacy guarantee; what the coarser record hides from an observer is left to future attacker
-experiments.
+privacy guarantee; "What an observer learns about efficiency" below measures what it hides.
 
 Soundness, on the 100,000 random cases of step 5 below (four tenant types, two watcher views,
-`Δ` = 1 ms to 1 s, 800,000 rows): the claim of the exact search is accepted in every row. The
+`Δ` = 1 ms to 10 s, 1,000,000 rows): the claim of the exact search is accepted in every row. The
 extra accepted steps never exceed `2Δ/φ + E_max` (START and COMMIT each move by up to `Δ`; the
-count may round up by one batch); where the job's cap does not bind, they average 0.65 to 0.84
-`Δ/φ`.
+count may round up by one batch); for `Δ` up to 100 ms and where the job's cap does not bind, they average 0.62 to 0.84
+`Δ/φ`; at 1 s and 10 s the cap binds in almost every case.
 
-Cost on the whole grid of Fig. 3 (2,880 rounds, no honest round rejected at any `Δ`); over-claim `k` at
+Cost on the whole grid of "Counting, timing and both" (2,880 rounds, no honest round rejected at any `Δ`); over-claim `k` at
 `D/T` = 0.1, `E_max` = 50, measured teacher:
 
-| GPU | `φ` (ms) | full record | `Δ` = 10 ms | 100 ms | 1 s |
-|---|---|---|---|---|---|
-| RTX 4090 | 28.5 | 7.43 | 7.43 | 7.48 | 7.53 |
-| A10 | 125.3 | 4.78 | 4.78 | 4.79 | 4.89 |
-| A100 | 200.9 | 3.63 | 3.63 | 3.63 | 3.66 |
-| H100 | 31.7 | 3.05 | 3.05 | 3.05 | 3.05 |
+| GPU | `φ` (ms) | full record | `Δ` = 10 ms | 100 ms | 1 s | 10 s |
+|---|---|---|---|---|---|---|
+| RTX 4090 | 28.5 | 7.43 | 7.43 | 7.48 | 7.53 | 9.14 |
+| A10 | 125.3 | 4.78 | 4.78 | 4.79 | 4.89 | 4.97 |
+| A100 | 200.9 | 3.63 | 3.63 | 3.63 | 3.66 | 4.42 |
+| H100 | 31.7 | 3.05 | 3.05 | 3.05 | 3.05 | 3.66 |
 
 With `E_max` = 50, rounding to 1 s adds at most 0.12 to `k` over all deadlines and both
 teachers, because a round lasts seconds to minutes. In the shortest rounds (`E_max` = 5,
 honest tenants finishing about 5 steps), it adds up to 0.7 (A100, `D/T` = 0.1: 1.4 to 2.0).
-10 ms never adds more than 0.001. The extra steps stay within `2Δ/φ + E_max` in every round.
+10 ms never adds more than 0.001. Rounding to 10 s adds up to 1.71 with `E_max` = 50 (RTX 4090,
+`D/T` = 0.1: 7.43 to 9.14) and up to 5.0 with `E_max` = 5 (RTX 4090, faster teacher, `D/T` = 0.1:
+2.1 to 7.1). The extra steps stay within `2Δ/φ + E_max` in every round.
+
+## What an observer learns about efficiency
+
+`kdsim/p3_efficiency_attack.py` asks whether an observer of the watcher's record can infer a
+tenant's GPU efficiency `η`. Data: honest rounds of the paper's simulator, four GPUs, wired and 5G
+paths, label reuse with `E_max` = 5 and 50, measured teacher; each tenant draws `η` log-uniformly
+within a factor 2 of its GPU's measured value (capped at 1), and the deadline is a random fraction
+0.1 to 1.5 of the time `T` an honest tenant at the measured `η` needs, so some tenants are stopped by
+the deadline and some finish early. Rounds last 30 s to 8.5 min (10th to 90th percentile). The
+attacker knows the declared GPU (hence `φ`), `E_max` and `M`, and sees the record and the claim `N`.
+Features: `(u − t0)/(Nφ)`, the median and spread of the label inter-arrival gaps over `φ`, `N/(E_max M)`,
+the window over `φ`, the path and `E_max`. A random forest (200 trees) estimates `log η`, and a second
+one the efficiency tercile. Baselines: the GPU's mean `log η`, and its most common tercile. Five
+seeds, 1,600 rounds each, 70% for training and 30% for testing (no round in both). Mean and 95%
+confidence interval over the seeds (`results/p3_attack_summary.csv`):
+
+| Record rounded to `Δ` | Relative error of `η`, attacker | baseline | Tercile accuracy, attacker | baseline |
+|---|---|---|---|---|
+| exact | 7.0% ± 0.1 | 36.2% ± 0.7 | 85.0% ± 1.4 | 32.5% ± 1.8 |
+| 10 ms | 6.7% ± 0.1 | 36.2% ± 0.7 | 86.1% ± 1.3 | 32.5% ± 1.8 |
+| 100 ms | 6.8% ± 0.3 | 36.2% ± 0.7 | 86.1% ± 1.1 | 32.5% ± 1.8 |
+| 1 s | 8.8% ± 0.8 | 36.2% ± 0.7 | 82.3% ± 1.3 | 32.5% ± 1.8 |
+| 10 s | 16.1% ± 0.5 | 36.2% ± 0.7 | 72.3% ± 1.9 | 32.5% ± 1.8 |
+
+The attack succeeds: an honest step lasts `φ/η`, so the window per claimed step gives `η` away.
+As a control, the same attacker trained on efficiencies shuffled within each GPU does no better
+than the baseline (37.1% error, 34.4% accuracy, one seed). Rounding (above) is sound at every `Δ`
+and lowers the attacker's gain over the baseline from 52.5 to 39.8 points at 10 s, for 0.82 more
+steps of over-claim per honest step (mean over the four GPUs, `E_max` = 50, `D/T` = 0.1; Fig. 4 of
+the paper, `kdsim/plot_fig_privacy.py`). Because rounds last minutes, rounding reduces this exposure
+but cannot remove it: the claim the tenant is paid for, together with the round's length, reveals
+its speed.
 
 ## Independent checks
 
@@ -524,7 +566,7 @@ they are caught.
 | 2 | Acceptance is monotone: if a claim `N` passes, every smaller claim passes | 14.7 M checks | 0 violations; 0 false alarms in 49,816 honest records |
 | 3 | A closed form of the largest accepted claim equals the real test | 200,000 comparisons | 0 mismatches; off-by-one bug caught 8,000/8,000 |
 | 4 | An exact search (dynamic programming over batch use counts) for the most steps a peak-speed tenant can finish, written without the test's code | 13 tests + 60 cases with `M` = 4, `E` = 3 | planted bugs caught; agrees with plain enumeration of every batch sequence (answers up to 5 steps; larger ones are too slow to enumerate) |
-| 5 | Soundness (no honest claim rejected) and tightness (no claim above the exact search plus the slack of Section III, widened by what timestamp errors and delays allow) with micro-batching, prefetching, streamed labels, timestamp errors up to `0.3φ`, duplicate replies | 400,000 cases, 2 watcher views each (800,000 rows) | 0 soundness failures; with `ε` = 0 and fixed delays (60,006 rows), Proposition 2 exact and the slack bound `r·N + 2` hold in all; overall, 98.8% at most `r·N + 2` above the exact search and 100% within it plus the timing allowance |
+| 5 | Soundness (no honest claim rejected) and tightness (no claim above the exact search plus the slack of Section IV, widened by what timestamp errors and delays allow) with micro-batching, prefetching, streamed labels, timestamp errors up to `0.3φ`, duplicate replies | 400,000 cases, 2 watcher views each (800,000 rows) | 0 soundness failures; with `ε` = 0 and fixed delays (60,006 rows), Proposition 2 exact and the slack bound `r·N + 2` hold in all; overall, 98.8% at most `r·N + 2` above the exact search and 100% within it plus the timing allowance |
 | 6 | Labels streamed in `m` = 2 to 32 pieces, and one piece per sample (`m` = 80, 96, 320, the batch sizes of the paper) | 800,000 cases, 2 views each (1,600,000 rows) | 0 soundness failures; mean gap 0.42 to 0.47 steps; 100% within `r·N + 2` plus the timing allowance |
 | 7 | Ten tenant strategies (hollow, useless work, partial work, lazy, prefetch, streaming, withheld ACKs, duplicate requests, work before START on a stale model, work before START then early COMMIT), three watcher views (random, worst, lucky errors) | 3,000,000 rows + 12,000 in the paper's setting | 38% of rows accept 1 to 9 steps more than the best honest tenant could finish, all within the slack `r·N + 2` plus the timing allowance (46,596 rows need the allowance); 0 above `min{E·M, D/φ}` in the paper's setting |
 | 8 | A rational tenant paid per accepted step and charged per real step, choosing how much real work to do | 500,000 rows + 480 rounds in the paper's setting | doing no work is always its best choice; paper's setting: `k ≤ 1/η + 1/N` in all 480 rounds (honest tenant that does not wait); random jobs: `k` exceeds `1/η` in 28% of jobs, by up to 6.4 steps (one honest step, `k` = 12 against `1/η` = 5.6), from the factor `1 + r` and the slack of 2 steps plus the timing allowance; always within `(1+r)/η` plus that slack over `N` |
@@ -537,7 +579,7 @@ What the checks found:
   the proof of Proposition 1 above. The paper's results did not change: with `ε` = 0.01 ms
   and `d_min` = 0, all seven result files are byte-identical.
 - **Step 7:** the deployed test accepts more than the exact search in 38% of rows, by the slack
-  of Section III (up to `r·N + 2` steps) and, when timestamps are off or delays exceed `d_min`, by
+  of Section IV (up to `r·N + 2` steps) and, when timestamps are off or delays exceed `d_min`, by
   the timing allowance. No strategy gets more than this slack.
 - **Step 7:** duplicate requests can get labels earlier by racing the network jitter.
   An honest tenant that also duplicates its requests gets the same labels, so the
@@ -550,4 +592,4 @@ What the checks found:
   factor `1 + r` and the slack, by up to 6.4 steps; `1/η` holds only up to this slack.
 
 Limits of the checks: they are timing-only (no learning), use one teacher at a time,
-and take the floors of Section III as given (assumptions A1 to A8).
+and take the floors of Section IV as given (assumptions A1 to A8).

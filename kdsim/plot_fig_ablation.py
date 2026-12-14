@@ -36,26 +36,32 @@ plt.rcParams.update({"font.size": 7, "font.family": "serif", "font.serif": ["Tim
 TESTS = [("k_all", "count, all labels", "0.62", "s"), ("k_count", "count, labels before COMMIT", "0.35", "v"),
          ("k_time", "timing only", "C1", "^"), ("k_both", "our test", "C0", "o")]
 
-fig, (a, b) = plt.subplots(2, 1, figsize=(3.5, 2.72), gridspec_kw=dict(height_ratios=[1.0, 1.0], hspace=0.75))
+import sys
+B_ONLY = "--b-only" in sys.argv          # the paper's Fig. 3: panel (b) alone (fig_ablation_b.pdf)
+if B_ONLY:
+    fig, b = plt.subplots(figsize=(3.5, 1.5))
+else:
+    fig, (a, b) = plt.subplots(2, 1, figsize=(3.5, 2.72), gridspec_kw=dict(height_ratios=[1.0, 1.0], hspace=0.75))
 
-# (a) A100, E_max = 50, measured teacher, against D/T
-s = r[(r.chip == "A100-SXM") & (r.E_max == 50) & (r.teacher == "measured")]
-T, phi, c = s.T_ms.iloc[0], s.phi_ms.iloc[0], s.c_ms.iloc[0]
-x = np.linspace(0.08, 1.05, 200)
-D = x * T
-Nh = np.minimum(50 * M, D / c)
-a.plot(x, 50 * M / Nh, "-", color="0.62", lw=1)
-a.plot(x, (D / phi) / Nh, "-", color="C1", lw=1)
-a.plot(x, np.minimum(50 * M, D / phi) / Nh, "-", color="C0", lw=1)
-for key, lab, col, mk in TESTS:
-    g = s.groupby("D_over_T")[key].apply(list)
-    m = [mean_ci(v) for v in g.values]
-    a.errorbar(g.index, [u for u, _ in m], yerr=[h for _, h in m], fmt=mk, color=col, ms=2.6, lw=0.8, capsize=1.2,
-               label=lab, ls=":" if key == "k_count" else "none")
-a.set_xlabel("deadline / time an honest tenant needs, $D/T$")
-a.set_ylabel("over-claim $k$")
-a.set_ylim(0, 12.5)
-a.set_title("(a) A100 tenant", fontsize=7, pad=2)
+if not B_ONLY:
+    # (a) A100, E_max = 50, measured teacher, against D/T
+    s = r[(r.chip == "A100-SXM") & (r.E_max == 50) & (r.teacher == "measured")]
+    T, phi, c = s.T_ms.iloc[0], s.phi_ms.iloc[0], s.c_ms.iloc[0]
+    x = np.linspace(0.08, 1.05, 200)
+    D = x * T
+    Nh = np.minimum(50 * M, D / c)
+    a.plot(x, 50 * M / Nh, "-", color="0.62", lw=1)
+    a.plot(x, (D / phi) / Nh, "-", color="C1", lw=1)
+    a.plot(x, np.minimum(50 * M, D / phi) / Nh, "-", color="C0", lw=1)
+    for key, lab, col, mk in TESTS:
+        g = s.groupby("D_over_T")[key].apply(list)
+        m = [mean_ci(v) for v in g.values]
+        a.errorbar(g.index, [u for u, _ in m], yerr=[h for _, h in m], fmt=mk, color=col, ms=2.6, lw=0.8, capsize=1.2,
+                   label=lab, ls=":" if key == "k_count" else "none")
+    a.set_xlabel("deadline / time an honest tenant needs, $D/T$")
+    a.set_ylabel("over-claim $k$")
+    a.set_ylim(0, 12.5)
+    a.set_title("(a) A100 tenant", fontsize=7, pad=2)
 
 # (b) D/T = 0.1, four GPUs; only our test is labelled (under the GPU name), 1/eta is a tick on our test's bar
 from matplotlib.lines import Line2D
@@ -83,17 +89,19 @@ b.set_xticklabels(ticklabels, fontsize=6.3)
 b.set_ylabel("over-claim $k$")
 b.set_ylim(0, 17)
 b.set_yticks([0, 5, 10, 15])
-b.set_title("(b) $D/T=0.1$", fontsize=7, pad=2)
+if not B_ONLY:
+    b.set_title("(b) $D/T=0.1$", fontsize=7, pad=2)
 handles = [Patch(color=col, label=lab) for key, lab, col, mk in TESTS] + [
     Line2D([0], [0], marker="D", color="k", mfc="white", mew=0.7, ms=3, ls="none", label="our test, faster teacher"),
     Line2D([0], [0], color="k", lw=1.3, label=r"$1/\eta$ (tick on our test)")]
-fig.legend(handles=handles, fontsize=5.6, frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.53, 0.885),
-           handletextpad=0.4, columnspacing=0.9)
+fig.legend(handles=handles, fontsize=5.6, frameon=False, ncol=3, loc="lower center",
+           bbox_to_anchor=(0.53, 0.83 if B_ONLY else 0.885), handletextpad=0.4, columnspacing=0.9)
 b.grid(axis="x", visible=False)
 
-fig.subplots_adjust(top=0.84)
+fig.subplots_adjust(top=0.80 if B_ONLY else 0.84)
 out = HERE.parent / "figures" if (HERE.parent / "figures").exists() else HERE / "figures"
 out.mkdir(parents=True, exist_ok=True)
-fig.savefig(out / "fig_ablation.pdf", bbox_inches="tight", pad_inches=0.01)
-fig.savefig(out / "fig_ablation.png", dpi=300, bbox_inches="tight", pad_inches=0.01)
-print("wrote", out / "fig_ablation.pdf")
+name = "fig_ablation_b" if B_ONLY else "fig_ablation"
+fig.savefig(out / f"{name}.pdf", bbox_inches="tight", pad_inches=0.01)
+fig.savefig(out / f"{name}.png", dpi=300, bbox_inches="tight", pad_inches=0.01)
+print("wrote", out / f"{name}.pdf")

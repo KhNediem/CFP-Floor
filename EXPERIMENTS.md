@@ -134,7 +134,7 @@ Proposition 1 (full B x L tokens per step, every weight trained, synchronous ste
    counts at 99 % of its bytes (config.COUNT_TOL = 0.01, events.batches_seen and label_completion_times), so a
    capture loss of up to 1 % rejects no honest tenant; (2) labels are counted over TCP only (QUIC: teacher-side
    reply counts). All experiments and checks were re-run with the 99 % rule: v2_e4_cap, v2_e1b, v2_e4_teacher_sens
-   and v2_regime_map are byte-identical; Table I margins, E3 fresh-mode points and the S4 headroom of teacher-paced
+   and v2_regime_map are byte-identical; Table III margins, E3 fresh-mode points and the S4 headroom of teacher-paced
    tenants moved slightly (see PROOFS.md, S12). Run from kdsim/:  python run_v2.py && python s12_transport.py 30 2
 15. S5 fixed-margin curve (13 Dec, Phase 4): s5_margin.py, illustration of a margin test N <= c eta_b (u - t0)/phi
    against two populations of honest efficiencies. Run from kdsim/ after s2_ablation.py:  python s5_margin.py 2000 2
@@ -143,3 +143,11 @@ Proposition 1 (full B x L tokens per step, every weight trained, synchronous ste
    s2_ablation.py:  python s9_sensitivity.py 10 2
 17. S10 network and timestamp sensitivity (13 Dec, Phase 4): s10_network.py, path x d_min x teacher load x eps grid,
    and a skew beyond eps. Run from kdsim/:  python s10_network.py 20 2
+18. P3 efficiency attacker and P4 trade-off (14 Dec, privacy framing for Track 3): p3_efficiency_attack.py trains a
+   random forest on honest rounds (four GPUs, wired and 5G, E_max = 5 and 50, eta within a factor 2 of the measured
+   value, D = 0.1 to 1.5 T; 5 seeds x 1,600 rounds, 70/30 split) to infer eta from the watcher's record rounded to
+   Delta = 0, 10 ms, 100 ms, 1 s, 10 s. p4_coarsening.py now also covers Delta = 10 s (1,000,000 soundness rows, 0
+   failures; earlier columns unchanged). plot_fig_privacy.py draws Fig. 4 (attacker gain against extra over-claim);
+   plot_fig_ablation.py --b-only draws the paper's Fig. 3 (panel (b) of the full figure).
+   Run from kdsim/:  python p3_efficiency_attack.py 100 2 && python p4_coarsening.py 25000 2 &&
+   python plot_fig_privacy.py && python plot_fig_ablation.py --b-only

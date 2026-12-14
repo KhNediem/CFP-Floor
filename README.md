@@ -22,11 +22,13 @@ kdsim/
   physics.py             floors: phi (compute), phi_U (update), teacher reply floor, label size
   events.py              honest and hollow tenants, teacher, network, watcher observations
   referee_v2.py          the test of the letter (eqs. 2-3), its exact variant (Prop. 2), the teacher check
-  theory_v2.py           closed-form advantages (Sec. III-D)
+  theory_v2.py           closed-form advantages (Sec. IV-D)
   experiments_v2.py      all experiments; run_v2.py is the entry point
   data.py, noise.py, sim.py   loaders for the measured datasets and delay paths
   s2_ablation.py         counting, timing and both on the same rounds (S2, Fig. 3)
-  plot_fig_ablation.py   draws Fig. 3 from results/s2_ablation*.csv
+  plot_fig_ablation.py   draws the ablation figure from results/s2_ablation*.csv (--b-only: the paper's Fig. 3)
+  p3_efficiency_attack.py  infers a tenant's GPU efficiency from the watcher's record (privacy check)
+  plot_fig_privacy.py    draws Fig. 4 from results/p3_attack.csv and results/p4_s2_summary.csv
   plot_fig_v2_regimes.py draws the teacher-regime figure of the supplementary (formerly Fig. 3)
   plot_fig_gain.py       draws the former Fig. 4 from results/v2_e4_cap.csv (superseded by Fig. 3)
   tests/test_v2.py       28 unit tests (no dataset needed)
@@ -42,7 +44,7 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements.txt
 cd kdsim
 python -m pytest -q tests/test_v2.py                    # 28 tests, no data needed
-python plot_fig_ablation.py                             # redraw Fig. 3 from the shipped results
+python plot_fig_ablation.py --b-only && python plot_fig_privacy.py   # redraw Figs. 3 and 4 from the shipped results
 python plot_fig_v2_regimes.py                           # redraw the supplementary teacher-regime figure
 ```
 
@@ -62,8 +64,8 @@ files in `results/` byte for byte.
 
 | Letter | Experiment | Result file |
 |---|---|---|
-| Table I: rounds, alarms, margins | `e1` | `results/v2_e1_soundness.csv` |
-| Fig. 3 and Sec. IV: counting, timing and both | `s2_ablation.py` | `results/s2_ablation.csv`, `results/s2_ablation_summary.csv` |
+| Table III: rounds, alarms, margins | `e1` | `results/v2_e1_soundness.csv` |
+| Fig. 3 and Sec. V: counting, timing and both | `s2_ablation.py` | `results/s2_ablation.csv`, `results/s2_ablation_summary.csv` |
 | Advantage k vs deadline (same seeds as Fig. 3) | `e4` | `results/v2_e4_cap.csv` |
 | Worst-case soundness (5,760 rounds) | `e1w` | `results/v2_e1_worst.csv` |
 | Broken assumptions | `e1b` | `results/v2_e1b_violations.csv` |
