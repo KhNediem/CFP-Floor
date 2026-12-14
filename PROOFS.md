@@ -43,8 +43,8 @@ The paper's assumptions (A1)–(A8), with what each gives the proofs:
   faster than `φ^U`.
 - (A2) Arithmetic is dense floating point: no step skips part of its computation
   (e.g., structured sparsity).
-- (A3) Each step processes a full, padded batch of `B·L` tokens, trains every weight and
-  starts from the result of the previous step (synchronous training). Hence steps are
+- (A3) Each step processes a full, padded batch of `B·L` tokens, trains every weight, kept in 32-bit master copies (so the update floor `φ^U`
+  reads and writes 32 bits per weight), and starts from the result of the previous step (synchronous training). Hence steps are
   sequential, and the forward pass of step `j+1` cannot start before the update of step `j` ends.
 - (A4) An honest teacher computes every request afresh (no response cache). Used only by
   the teacher check, not by the propositions below.
@@ -54,7 +54,7 @@ The paper's assumptions (A1)–(A8), with what each gives the proofs:
   numbers are encrypted, the watcher cannot deduplicate, and the teacher host would report
   the replies it sends instead; see "Transport and byte counting" below).
 - (A6) The watcher attributes traffic to the right tenant, sees at least 99% of the label
-  bytes and stamps them within `ε` of the true time; `d_min` is a lower bound on the watcher-tenant delay.
+  bytes of each batch and stamps them within `ε` of the true time; `d_min` is a lower bound on the watcher-tenant delay.
 - (A7) Tenants compute only on their declared, operator-provisioned GPUs.
 - (A8) No work before START counts toward a claim: computation starts after START reaches
   the tenant (it needs the model and the seed), and it ends before COMMIT leaves the tenant
@@ -95,8 +95,8 @@ the other, each taking at least `φ`, so `e − s ≥ N·φ`. Combining,
 
 **Labels.** Fix `k` with `N > E(k−1)` and let `A_k` be the true time at which the
 labels of `k` batches are complete *at the tenant*. Labels pass the watcher before the
-tenant, so `A_k ≥ Ĉ_k − ε + d_min`. (By (A6) the watcher sees at least 99% of the bytes
-that passed it, so `0.99·k` batch-sizes of the bytes it sees have passed no later than all
+tenant, so `A_k ≥ Ĉ_k − ε + d_min`. (By (A6) the watcher sees at least 99% of the bytes of each batch
+that passed it, hence of the first `k` batches, so `0.99·k` batch-sizes of the bytes it sees have passed no later than all
 `k` batches have: the 99% rule can only make `Ĉ_k` earlier, never later.)
 
 Before `A_k`, at most `k−1` batches have complete labels, and each can be used at most
@@ -125,7 +125,8 @@ arrive.
 
 ## Proposition 2 (exactness of the stricter test)
 
-*If tenants neither split nor accumulate batches, labels arrive in order,
+*If tenants neither split nor accumulate batches, nor overlap a step's update with its backward
+pass (each update follows its backward pass, so a step costs at least `φ + φ^U`), labels arrive in order,
 `d_min = ε = 0` and bytes are counted exactly (a batch counts only once all its bytes have
 passed, i.e. without the 1% loss tolerance of the deployed count), the stricter test accepts a trace of START, label and COMMIT times
 iff an honest tenant whose accelerators run exactly at peak could have produced it.*
@@ -166,7 +167,7 @@ exactly at peak. ∎
 ## Tightness of the deployed test
 
 *Let `N_d` and `N_e` be the largest claims accepted by the deployed and the stricter
-test on the same trace, with `d_min = ε = 0`. Then `N_d < (1 + r)·N_e + 5/3`; in
+test on the same trace, with `d_min = ε = 0` and the same, exact byte counts (no 1% tolerance). Then `N_d < (1 + r)·N_e + 5/3`; in
 particular, the deployed test accepts at most a fraction `r` more steps, plus two.*
 
 Let `N' = ⌊(N_d − 2/3 + r)/(1 + r)⌋`. We show the stricter test accepts `N'`.
@@ -191,7 +192,8 @@ of `N_d − (1+r)N_e − 5/3` was −0.008.
 
 Under label reuse, a hollow tenant that commits at the deadline `D` is accepted for
 about `min(E·M̂, D/φ)` steps (window and count), while an honest tenant with true step
-time `c = φ/η` completes about `min(E·M̂, D/c)`. Each count holds up to one step.
+time `c = φ/η` completes about `min(E·M̂, D/c)`. Each count holds up to about one step when `r` and `ε` are small;
+for larger `r` the error grows (step 8 below: up to 6.4 steps in random jobs).
 The ratio `k = min(E·M̂, D/φ) / min(E·M̂, D/c)` equals 1 when `D/c ≥ E·M̂` (the honest
 tenant finishes) and is at most `c/φ = 1/η` otherwise.
 Both counts assume that neither tenant waits for labels. An honest tenant that does wait
@@ -407,7 +409,12 @@ are modelled as extra bytes here; their timing (a tenant withholding ACKs) is st
 **Capture loss.** With a count that needs every byte of a batch, a loss of only 0.1% made the
 count one batch short whenever all `M` batches were counted, and honest tenants using all of
 them were rejected (23 of 48 settings, every round). The deployed count therefore counts a
-batch at 99% of its bytes (`M̂` and `Ĉ_k` above), which tolerates a capture loss of up to 1%.
+batch at 99% of its bytes (`M̂` and `Ĉ_k` above), which tolerates a capture loss of up to 1% in each batch. These runs remove the same share from every
+batch. A loss bunched in one batch can break the rule: if the watcher misses more than 1% of batch 1
+but sees all of batch 2, `Ĉ_1` moves to the arrival of batch 2, and under label reuse an honest tenant
+can then fail the label check for `k` = 1, although 99% of all label bytes were seen. This is why (A6)
+asks for 99% of each batch, not 99% overall. A watcher that cannot guarantee this should fall back to
+the exact count, or report the batch as incomplete.
 Since `M` < 100, the rule never adds a batch to an exact count; it only moves `Ĉ_k` earlier by
 at most `k`% of one label transfer. All checks of this supplement were re-run with it: the
 results are unchanged except for the margins of Table I (up to +0.1 steps), 17 points of the
