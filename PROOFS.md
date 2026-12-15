@@ -34,7 +34,7 @@ The deployed test accepts a claim of `N` steps iff
 The stricter test of Proposition 2 replaces the step floor `φ` by `φ + φ^U`
 in (2) and (3), and `φ^U` by `φ^BU` in (3).
 
-## Assumptions (Section III of the paper)
+## Assumptions (Section II of the paper)
 
 The paper's assumptions (A1)–(A8), with what each gives the proofs:
 
@@ -198,14 +198,14 @@ The ratio `k = min(E·M̂, D/φ) / min(E·M̂, D/c)` equals 1 when `D/c ≥ E·M
 tenant finishes) and is at most `c/φ = 1/η` otherwise.
 Both counts assume that neither tenant waits for labels. An honest tenant that does wait
 completes fewer steps, so `k` can exceed `1/η` by slightly more than one step: in the
-check below, 1.6 steps at most (A10, `D/T = 0.2`); Fig. 3 of the paper shows the same
+check below, 1.6 steps at most (A10, `D/T = 0.2`); Fig. 2 of the paper shows the same
 (A10 4.78 against `1/η` = 4.73).
 
 ## Teacher regimes (without label reuse)
 
 ![Over-claim factor of a tenant doing no work against the teacher round trip over the student step floor, τ/φ, for an A100 tenant, without and with label reuse (lines: theory; markers: simulation). Ticks: 64 real teacher/student/GPU setups.](kdsim/figures/fig_v2_regimes.png){width=62%}
 
-Simulation and the analysis of Section IV-D agree within 5% across 66 points, and no accepted
+Simulation and the analysis of Section III-D agree within 5% across 66 points, and no accepted
 claim of a tenant doing no work exceeds `min{E·M̂, D/φ}`. Without label reuse, such a tenant
 gains `1/η` = 3.6 while the teacher answers faster than one step floor, whereas counting alone
 lets the gain grow as `D/τ`. With label reuse and a fast teacher, the count cap limits the gain
@@ -213,7 +213,7 @@ to 2×. Over 64 combinations of an 8B or 70B teacher, students of 0.18B to 3.2B 
 the four GPUs, the teacher answers faster than one student step in only 3 at its measured
 efficiency and in at most 14 at its floor (`results/v2_regime_map.csv`).
 
-## Counting, timing and both (Fig. 3 of the paper shows `D/T` = 0.1)
+## Counting, timing and both (Fig. 2 of the paper shows `D/T` = 0.1)
 
 `kdsim/s2_ablation.py` judges the trace of a tenant doing no work by four tests on the same
 rounds as the paper's simulator: counting all labels of the round (no timestamps), counting the
@@ -283,7 +283,7 @@ steps (`results/s4_headroom.csv`): at peak, a tenant that sets its own pace is r
   flagged, in every round (50 rounds per GPU; 7 to 11%, 29 to 31%, 48 to 52% of replies).
 - Teacher faster than its floor (half the floor): every reply flagged.
 - Cheaper teacher that delays its replies to the floor of the declared one: never flagged, as
-  stated in Section IV; timing cannot detect it.
+  stated in Section III; timing cannot detect it.
 
 ## Modelling sensitivity
 
@@ -333,7 +333,7 @@ Table III would compute in the round: `N ≤ c·η_b·(u − t0)/φ`, with the s
 gives our window check). False alarms are measured on 2,000 honest rounds per GPU from two
 populations of honest tenants, whose efficiency is log-uniform within a factor 2 of the
 benchmark ("narrow") or from half the benchmark up to the peak ("wide"); the over-claim of a
-tenant doing no work comes from the rounds of Fig. 3 (`E_max` = 50, `D = T/10`, measured teacher).
+tenant doing no work comes from the rounds of Fig. 2 (`E_max` = 50, `D = T/10`, measured teacher).
 This illustrates a trade-off; it is not a comparison with the state of the art.
 
 ![Honest rounds rejected by the margin test against the over-claim it allows, as the margin `c` grows, for two populations of honest tenants; our test (dot) rejects none.](kdsim/figures/fig_s5_margin.png){width=100%}
@@ -389,7 +389,7 @@ A10 and A100, the honest tenant waits for labels in this setting and keeps enoug
 ## Transport and byte counting
 
 `kdsim/s12_transport.py` multiplies the label bytes the watcher sees by a factor `f` on the rounds
-of Fig. 3 (`E_max` = 5 and 50, four GPUs, all deadlines, 1,440 rounds per case) and reports honest
+of Fig. 2 (`E_max` = 5 and 50, four GPUs, all deadlines, 1,440 rounds per case) and reports honest
 rejections, the error in `M̂` and the over-claim `k` of a tenant doing no work.
 
 | Case | `f` | Honest rejections | `M̂` error (batches) | Effect on `k` |
@@ -420,7 +420,7 @@ at most `k`% of one label transfer. All checks of this supplement were re-run wi
 results are unchanged except for the margins of Table III (up to +0.1 steps), 17 points of the
 teacher-regime figure without label reuse (up to +1%, still within 5% of theory), three
 clock-headroom thresholds of tenants that wait for labels (+1 to +4%), and one cell of P4
-(+0.05). The paper's Fig. 3 numbers are byte-identical.
+(+0.05). The paper's Fig. 2 numbers are byte-identical.
 
 **QUIC.** QUIC encrypts its packet numbers, so the watcher cannot tell a retransmitted packet
 from a new one. A tenant that provokes retransmissions (by dropping or delaying ACKs) inflates
@@ -432,7 +432,7 @@ sizes and not colluding with tenants) would report the replies it sends.
 
 ## What each party sees
 
-Who can see what in one round, from Section III of the paper (Table II there). Tenants query the
+Who can see what in one round, from Section II of the paper (Table II there). Tenants query the
 teacher with batches of a public transfer set, selected by the round's seed, so their private data
 never leave them. START and COMMIT are encrypted (TLS); the watcher marks them by their flow but
 cannot read them, so it does not see the claim or the model hash in COMMIT. "Own" means only the
@@ -547,7 +547,7 @@ The attack succeeds: an honest step lasts `φ/η`, so the window per claimed ste
 As a control, the same attacker trained on efficiencies shuffled within each GPU does no better
 than the baseline (37.1% error, 34.4% accuracy, one seed). Rounding (above) is sound at every `Δ`
 and lowers the attacker's gain over the baseline from 52.5 to 39.8 points at 10 s, for 0.82 more
-steps of over-claim per honest step (mean over the four GPUs, `E_max` = 50, `D/T` = 0.1; Fig. 4 of
+steps of over-claim per honest step (mean over the four GPUs, `E_max` = 50, `D/T` = 0.1; Fig. 3 of
 the paper, `kdsim/plot_fig_privacy.py`). Because rounds last minutes, rounding reduces this exposure
 but cannot remove it: the claim the tenant is paid for, together with the round's length, reveals
 its speed.
@@ -566,7 +566,7 @@ they are caught.
 | 2 | Acceptance is monotone: if a claim `N` passes, every smaller claim passes | 14.7 M checks | 0 violations; 0 false alarms in 49,816 honest records |
 | 3 | A closed form of the largest accepted claim equals the real test | 200,000 comparisons | 0 mismatches; off-by-one bug caught 8,000/8,000 |
 | 4 | An exact search (dynamic programming over batch use counts) for the most steps a peak-speed tenant can finish, written without the test's code | 13 tests + 60 cases with `M` = 4, `E` = 3 | planted bugs caught; agrees with plain enumeration of every batch sequence (answers up to 5 steps; larger ones are too slow to enumerate) |
-| 5 | Soundness (no honest claim rejected) and tightness (no claim above the exact search plus the slack of Section IV, widened by what timestamp errors and delays allow) with micro-batching, prefetching, streamed labels, timestamp errors up to `0.3φ`, duplicate replies | 400,000 cases, 2 watcher views each (800,000 rows) | 0 soundness failures; with `ε` = 0 and fixed delays (60,006 rows), Proposition 2 exact and the slack bound `r·N + 2` hold in all; overall, 98.8% at most `r·N + 2` above the exact search and 100% within it plus the timing allowance |
+| 5 | Soundness (no honest claim rejected) and tightness (no claim above the exact search plus the slack of Section III, widened by what timestamp errors and delays allow) with micro-batching, prefetching, streamed labels, timestamp errors up to `0.3φ`, duplicate replies | 400,000 cases, 2 watcher views each (800,000 rows) | 0 soundness failures; with `ε` = 0 and fixed delays (60,006 rows), Proposition 2 exact and the slack bound `r·N + 2` hold in all; overall, 98.8% at most `r·N + 2` above the exact search and 100% within it plus the timing allowance |
 | 6 | Labels streamed in `m` = 2 to 32 pieces, and one piece per sample (`m` = 80, 96, 320, the batch sizes of the paper) | 800,000 cases, 2 views each (1,600,000 rows) | 0 soundness failures; mean gap 0.42 to 0.47 steps; 100% within `r·N + 2` plus the timing allowance |
 | 7 | Ten tenant strategies (hollow, useless work, partial work, lazy, prefetch, streaming, withheld ACKs, duplicate requests, work before START on a stale model, work before START then early COMMIT), three watcher views (random, worst, lucky errors) | 3,000,000 rows + 12,000 in the paper's setting | 38% of rows accept 1 to 9 steps more than the best honest tenant could finish, all within the slack `r·N + 2` plus the timing allowance (46,596 rows need the allowance); 0 above `min{E·M, D/φ}` in the paper's setting |
 | 8 | A rational tenant paid per accepted step and charged per real step, choosing how much real work to do | 500,000 rows + 480 rounds in the paper's setting | doing no work is always its best choice; paper's setting: `k ≤ 1/η + 1/N` in all 480 rounds (honest tenant that does not wait); random jobs: `k` exceeds `1/η` in 28% of jobs, by up to 6.4 steps (one honest step, `k` = 12 against `1/η` = 5.6), from the factor `1 + r` and the slack of 2 steps plus the timing allowance; always within `(1+r)/η` plus that slack over `N` |
@@ -579,7 +579,7 @@ What the checks found:
   the proof of Proposition 1 above. The paper's results did not change: with `ε` = 0.01 ms
   and `d_min` = 0, all seven result files are byte-identical.
 - **Step 7:** the deployed test accepts more than the exact search in 38% of rows, by the slack
-  of Section IV (up to `r·N + 2` steps) and, when timestamps are off or delays exceed `d_min`, by
+  of Section III (up to `r·N + 2` steps) and, when timestamps are off or delays exceed `d_min`, by
   the timing allowance. No strategy gets more than this slack.
 - **Step 7:** duplicate requests can get labels earlier by racing the network jitter.
   An honest tenant that also duplicates its requests gets the same labels, so the
@@ -592,4 +592,4 @@ What the checks found:
   factor `1 + r` and the slack, by up to 6.4 steps; `1/η` holds only up to this slack.
 
 Limits of the checks: they are timing-only (no learning), use one teacher at a time,
-and take the floors of Section IV as given (assumptions A1 to A8).
+and take the floors of Section III as given (assumptions A1 to A8).
