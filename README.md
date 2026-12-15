@@ -1,6 +1,6 @@
 # Passive Timing Bounds on Claimed Training Work in Federated Distillation at AI-RAN Edge Sites
 
-Simulation code for the letter (repository: https://github.com/KhNediem/CFP-Floor)
+Simulation code for the letter (repository: https://github.com/nedim-khalfallah/CFP-Floor)
 
 > N. Khalfallah, R. Boussada, L. Nasraoui, and M. Guizani, "Passive Timing Bounds on Claimed Training Work in
 > Federated Distillation at AI-RAN Edge Sites," submitted to *IEEE Networking Letters*, 2026.
